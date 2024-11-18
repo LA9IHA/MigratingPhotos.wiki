@@ -5,7 +5,7 @@ This Wiki is about how to use the Piwigo digital album. It describes out how to 
 Why a digital Album
 
 
-[[File:https://github.com/LA9IHA/MigratingPhotos/blob/main/wikipics/Galleryexample.jpg|frame|center|Piwigo Album Example from grafesco.de]]
+[[File:https://github.com/LA9IHA/MigratingPhotos/blob/main/wikipics/Galleryexample.jpg?raw=true|Image example|Piwigo Album Example from grafesco.de]]
 
 Photos and films are about your history, your own, your profession, your family or friends. Look after the photos respectfully to keep the memories of yourself and your community. Do you need more arguments, read about [[Digital Photo Albums, Piwigo and Open Source Software]]
 
