@@ -1,16 +1,14 @@
-== Welcome to Piwigo usage and administrastion!==
+# Welcome to Piwigo usage and administrastion!
 
 This Wiki is about how to use the Piwigo digital album. It describes out how to maintain the album to keep your album in the state you'd like. The site is written from the perspective of those with their own server. I hope other user groups will also find parts of this Wiki useful.
 
-=== Why a digital Album ===
-
-[[File:https://github.com/LA9IHA/MigratingPhotos/blob/main/wikipics/Galleryexample.jpg?raw=true|Image example|Piwigo Album Example from grafesco.de]]
+## Why a digital Album
 
 ![Image example](https://github.com/LA9IHA/MigratingPhotos/blob/main/wikipics/Galleryexample.jpg?raw=true)
 
 Photos and films are about your history, your own, your profession, your family or friends. Look after the photos respectfully to keep the memories of yourself and your community. Do you need more arguments, read about [[Digital Photo Albums, Piwigo and Open Source Software]]
 
-=== Purpose of this wiki ===
+## Purpose of this wiki
 
 The main purpose is to provide guidance in managing an album in a good manner where you may enjoy your memories for the years to come. You see the work flow below and can follow their links to perform teskal in managing your album.
 
@@ -30,7 +28,7 @@ This Wiki is your go-to resources for how you operate the album. In case of trou
 
 Please click the links below the icons to read more of each step.
 
-== Reader prerequisites ==
+# Reader prerequisites
 
 To administrate a web site like Piwigo, it is a benefit having some technical acumen. The requirements is not absolutes but enablers to successfully perform more tasks and obtain better results on your site. I do think that basic programming skills is a life skill any educated person should possess along with reading, writing and basic numeracy.
 
@@ -44,9 +42,6 @@ Of course not everybody has had then opportunity to obtain such skills and here 
 
 I have prepared some checklists you can print out and follow progress when installing Piwigo, migrating and go-live. You will find it on '''[[Master Checklist|Master Checklist]]'''
 
-== Feedback and involvement ==
+# Feedback and involvement
 
 Please use the discussion link above to provide feedback. Your views and comments are welcome. If my skills does not cover your area of interests, we need to discuss how your perspective may get included. I hope this will be an interesting page for the Piwigo open source community.
-
-
-[[Admin:|a]]
