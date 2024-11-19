@@ -19,9 +19,9 @@ This Wiki is your go-to resources for how you operate the album. In case of trou
 
 
 
-| ![Computer](https://github.com/user-attachments/assets/4bfd4056-b23c-478a-84f8-2efab3f1d5ff) | ![Setup](https://github.com/user-attachments/assets/69fb0a97-6ae0-47a0-872c-e32c02cc3a1c) | ![Migrate](https://github.com/user-attachments/assets/f65a72b3-00e0-4699-a5a2-96719c7264cf) | ![Maintain](https://github.com/user-attachments/assets/76cd75d0-b359-4941-9963-9f2a8dd2f9f7) |
+| [![Computer](https://github.com/user-attachments/assets/4bfd4056-b23c-478a-84f8-2efab3f1d5ff)](../Computerinstallation) | ![Setup](https://github.com/user-attachments/assets/69fb0a97-6ae0-47a0-872c-e32c02cc3a1c) | ![Migrate](https://github.com/user-attachments/assets/f65a72b3-00e0-4699-a5a2-96719c7264cf) | ![Maintain](https://github.com/user-attachments/assets/76cd75d0-b359-4941-9963-9f2a8dd2f9f7) |
 |-----|-----|-----|-----|
-| [Computer installation](Computerinstallation) | Setting up Piwigo| Migrating from other albums | Maintaining albums and photos |
+| [Computer installation](../Computerinstallation) | [Setting up Piwigo](../PiwigoSetup) | Migrating from other albums | Maintaining albums and photos |
 
 
 Please click the links below the icons to read more of each step.
@@ -32,13 +32,13 @@ To administrate a web site like Piwigo, it is a benefit having some technical ac
 
 Of course not everybody has had then opportunity to obtain such skills and here are a few pointers to get up a bit from scratch. The purpose is to make you understand the code presented and then bravely make adjustments yourself.
 
-* [Python Primer](PythonPrimer)
-* [[SqlPrimer|SQL Primer]]
-* [[Linux_commands|Linux Primer]]
+* [Python Primer](../PythonPrimer)
+* [SQL Primer](../SqlPrimer)
+* [Linux Primer](../Linux_commands)
 
 # Implementation Checklist
 
-I have prepared some checklists you can print out and follow progress when installing Piwigo, migrating and go-live. You will find it on '''[[Master Checklist|Master Checklist]]'''
+I have prepared some checklists you can print out and follow progress when installing Piwigo, migrating and go-live. You will find it on [Master Checklist](../MasterChecklist)
 
 # Feedback and involvement
 
