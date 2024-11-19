@@ -26,6 +26,10 @@ This Wiki is your go-to resources for how you operate the album. In case of trou
 | [[install:|Computer installation]] || [[setup:|Setting up Piwigo]] || [[migration:|Migration from other albums]] || [[maintaining:|Maintaining albums and Photos]]
 |}
 
+
+|(https://github.com/LA9IHA/MigratingPhotos/blob/main/wikipics/Computerbw.svg?raw=true)|(https://github.com/LA9IHA/MigratingPhotos/blob/main/wikipics/Setupbw.svg?raw=true)|(https://github.com/LA9IHA/MigratingPhotos/blob/main/wikipics/Migratebw.svg?raw=true)|(https://github.com/LA9IHA/MigratingPhotos/blob/main/wikipics/Maintainbw.svg?raw=true)|
+
+
 Please click the links below the icons to read more of each step.
 
 # Reader prerequisites
