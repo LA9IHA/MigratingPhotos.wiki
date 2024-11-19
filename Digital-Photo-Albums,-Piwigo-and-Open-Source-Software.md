@@ -1,11 +1,6 @@
-{|  class="wikitable"
-|+
-== Workflow for implementing and managing a Piwigo site  ==
-|-
-| [[File:Computerbw.svg|100px|thumb|center|Setting up the computer]]|| [[File:Setupbw.svg|100px|thumb|center|Piwigo setup]] || [[File:Migratebw.svg|100px|thumb|center|Migrate]] || [[File:Maintainbw.svg|100px|thumb|center|Maintainance]]
-|-
-| [[install:|Computer installation]] || [[setup:|Setting up Piwigo]] || [[migration:|Migration from other albums]] || [[maintaining:|Maintaining albums and Photos]]
-|}
+| [![Computer](https://github.com/user-attachments/assets/4bfd4056-b23c-478a-84f8-2efab3f1d5ff)](../Computerinstallation) | ![Setup](https://github.com/user-attachments/assets/69fb0a97-6ae0-47a0-872c-e32c02cc3a1c) | ![Migrate](https://github.com/user-attachments/assets/f65a72b3-00e0-4699-a5a2-96719c7264cf) | ![Maintain](https://github.com/user-attachments/assets/76cd75d0-b359-4941-9963-9f2a8dd2f9f7) |
+|-----|-----|-----|-----|
+| [Computer installation](../Computerinstallation) | [Setting up Piwigo](../PiwigoSetup) | Migrating from other albums | Maintaining albums and photos |
 
 A run-off-the-mill saying is that a picture is more than a thousand words. That is true. When looking at a picture of yourself when you were five or ten or fifteen says a lot. Who were you, how did you live, were you happy, how did you grow up and so the list can go on. A picture was once a big thing. After the first photograph was taken in 1826 by Nicéphore Niépce, mankind could take an accurate account in a way they never had been able to. In the beginning, it was not a very impulsive thing with long exposure times but things did improve over time. Pictures were looked well after. They were important historical account and a part of our shared family history.
 
@@ -35,6 +30,6 @@ Piwigo and many others are a members of the open source family. You can read abo
 
 This wiki handles version 14 and onwards of the open source version.
 
-== Back ==
+## Back
 
-'''[[Main_Page|Main Page]]'''
+[Home](../)
