@@ -18,7 +18,7 @@ This Wiki is your go-to resources for how you operate the album. In case of trou
 
 | [![Computer](https://github.com/user-attachments/assets/4bfd4056-b23c-478a-84f8-2efab3f1d5ff)](../Computerinstallation) | ![Setup](https://github.com/user-attachments/assets/69fb0a97-6ae0-47a0-872c-e32c02cc3a1c) | ![Migrate](https://github.com/user-attachments/assets/f65a72b3-00e0-4699-a5a2-96719c7264cf) | ![Maintain](https://github.com/user-attachments/assets/76cd75d0-b359-4941-9963-9f2a8dd2f9f7) |
 |-----|-----|-----|-----|
-| [Computer installation](../Computerinstallation) | [Setting up Piwigo](../PiwigoSetup) | Migrating from other albums | Maintaining albums and photos |
+| [Computer installation](../wiki/Computerinstallation) | [Setting up Piwigo](../PiwigoSetup) | Migrating from other albums | Maintaining albums and photos |
 
 Please click the links below the icons to read more of each step.
 
