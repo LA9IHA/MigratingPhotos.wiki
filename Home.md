@@ -6,6 +6,10 @@ This Wiki is about how to use the Piwigo digital album. It describes out how to 
 
 ![Image example](https://github.com/user-attachments/assets/8f70053d-2bd5-448a-8e7d-508a162810bd)
 
+ZZZZZZZZZZZ
+
+![Image example](../blob/main/wikipics/Access_type.jpg)
+
 Photos and films are about your history, your own, your profession, your family or friends. Look after the photos respectfully to keep the memories of yourself and your community. Do you need more arguments, read about [[Digital Photo Albums, Piwigo and Open Source Software]]
 
 ## Purpose of this wiki
