@@ -16,10 +16,8 @@ A well managed and curated album is a digital garden. People will enjoy your ted
 
 This Wiki is your go-to resources for how you operate the album. In case of trouble, go to the Piwigo forum for assistance and knowledge. Please share any deficiencies on the Wiki so we might keep it useful.
 
-<img src="../blob/main/wikipics/Galleryexample.jpg?raw=true" alt="Image example" width="100%">
+| <img src="../blob/main/wikipics/Computerbw.svg?raw=true" alt="Computer installation" width="100%"> | <img src="../blob/main/wikipics/Setup.svg?raw=true" alt="Setting up Piwigo" width="100%"> | <img src="../blob/main/wikipics/Setup.svg?raw=true" alt="Migrating from other albums" width="100%"> |
 
-
-| <img src="../blob/main/wikipics/Computerbw.svg?raw=true" alt="Computer installation" width="100%"> | ![Setup](https://github.com/user-attachments/assets/69fb0a97-6ae0-47a0-872c-e32c02cc3a1c) | ![Migrate](https://github.com/user-attachments/assets/f65a72b3-00e0-4699-a5a2-96719c7264cf) | ![Maintain](https://github.com/user-attachments/assets/76cd75d0-b359-4941-9963-9f2a8dd2f9f7) |
 |-----|-----|-----|-----|
 | [Computer installation](../wiki/Computerinstallation) | [Setting up Piwigo](../PiwigoSetup) | Migrating from other albums | Maintaining albums and photos |
 
