@@ -16,8 +16,7 @@ By far the easiest is a small computer from Raspberry Pi, see https://www.raspbe
 
 | Pros | Cons |
 |---|---|
-| * Fairly cheap<br>* Quiet* Small<br>* Low power<br>* Good quality<br>* Well documented<br>* Active user base | * Limited capacity<br>
-* Need to purchase bits and bops to have a running system<br>* Keyboard, mouse and monitor not included (only needed when starting up anyway)<br>* Many need to learn new stuff |
+| * Fairly cheap<br>* Quiet* Small<br>* Low power<br>* Good quality<br>* Well documented<br>* Active user base | * Limited capacity<br>* Need to purchase bits and bops to have a running system<br>* Keyboard, mouse and monitor not included (only needed when starting up anyway)<br>* Many need to learn new stuff |
 
 To learn how to set up a Raspberry Pi go to the [RPi page](../wiki/RPi)
 
