@@ -4,8 +4,7 @@
 |-----|-----|-----|-----|
 | [Computer Installation](../wiki/ComputerInstallation) | [Setting up Piwigo](../PiwigoSetup) | [Migrating from other albums](../MigratingFromOtherAlbums) | [Maintaining albums and photos](../Maintenance) |
 
-
-# Preparing the installation
+## Preparing the installation
 
 You can install Piwigo on a number of hardwares and operating systems. There are two main families suitable for most people:
 
@@ -16,7 +15,7 @@ The Piwigo installation will generally operate in the command window so windows 
 
 There are many versions of Piwigo as it has developed over the years. You'll find them on https://piwigo.org/changelogs
 
-=== Hardware ===
+## Hardware
 
 If you want to play with an album to learn the technology, go right ahead and set up any computer you'd like. And old and ailing desktop or laptop of yesteryear is perfect. Put on a Linux of Debian or Ubuntu varieties and you'll be on your way.
 
@@ -26,21 +25,20 @@ Don't worry about GHz on CPU and number of cores. 512MB RAM is plenty for family
 
 For more info on hardware, have a look at the page on '''[[Hardware options|Hardware options]]'''.
 
-=== Required Software Install ===
+### Required Software Install
 
 Your choice of operating system determines some of the software you need. Here are some links:
 
-* '''[[Linuxinstall|Linux, Debian, Ubuntu, Raspberry Pi install]]'''
+* [Linux, Debian, Ubuntu, Raspberry Pi install](../wiki/Linuxinstall)
 * Mac
 * Windows
 
+[Some words on ICT security you should read!](../wiki/ICTsecurity)
 
-'''[[ICT security|Some words on ICT security you should read!]]'''
+## Next
 
-== Next ==
+When your software is installed, continue to [Setting up Piwigo](../wiki/setup)
 
-When your software is installed, continue to '''[[setup:|Setting up Piwigo]]'''
+## Back
 
-== Back ==
-
-'''[[Main_Page|Main Page]]'''
+[Home](../wiki/)
