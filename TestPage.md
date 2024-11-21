@@ -14,9 +14,9 @@ By far the easiest is a small computer from Raspberry Pi, see https://www.raspbe
 
 ## Pros and cons
 
-| Pros | Cons |
+| **Pros** | **Cons** |
 |---|---|
-| * Fairly cheap<br>* Quiet* Small<br>* Low power<br>* Good quality<br>* Well documented<br>* Active user base | * Limited capacity<br>* Need to purchase bits and bops to have a running system<br>* Keyboard, mouse and monitor not included (only needed when starting up anyway)<br>* Many need to learn new stuff |
+| * Fairly cheap<br>* Quiet<br>* Small<br>* Low power<br>* Good quality<br>* Well documented<br>* Active user base | * Limited capacity<br>* Need to purchase bits and bops to have a running system<br>* Keyboard, mouse and monitor not included (only needed when starting up anyway)<br>* Many need to learn new stuff |
 
 To learn how to set up a Raspberry Pi go to the [RPi page](../wiki/RPi)
 
@@ -24,32 +24,18 @@ To learn how to set up a Raspberry Pi go to the [RPi page](../wiki/RPi)
 
 You can always recover an old computer for this purpose. Install Linux on it and it could yield many more years of service with a bit of luck.
 
-{|  class="wikitable"
-|+
-== Pros & Cons ==
-|-
-| '''Pros'''|| '''Cons'''
-|-
-| 
-* Cheap or free
-* Fills the need
-* Green - use instead of e-waste
- || 
-* Should get a check-over before put into use
-* Uncertain remaining life span
-* Must install Operating system
-* Possible noise and power consumption issues
-|}
+| **Pros** | **Cons** |
+|---|---|
+|* Cheap or free<br>* Fills the need<br>* Green - use instead of e-waste | * Should get a check-over before put into use<br>* Uncertain remaining life span<br>* Must install Operating system<br>* Possible noise and power consumption issues |
 
 There are more variants of Linux - or distribution than I can list up. Unless you have some specific knowledge and preferences in this dopmain, I suggest a Ubuntu Server is the easiest path to success.
 
-To learn how to set up a Linux system on an  [[UbuntuInstall|Ubuntu Install]] page
+To learn how to set up a Linux system on an [Ubuntu Install](../wiki/UbuntuInstall) page
 
-=== Docker ===
+### Docker
 
+### ISP, Cloud or virtual computer
 
-=== ISP, Cloud or virtual computer ===
+## Back
 
-== Back ==
-
-'''[[install:|Computer installation]]'''
+[Computer Installation](../wiki/ComputerInstallation)
