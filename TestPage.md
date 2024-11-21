@@ -4,21 +4,7 @@ This Wiki is about how to use the Piwigo digital album. It describes out how to 
 
 ## Why a digital Album
 
-
-
-ZZZZZZZZZZZ
-
-<img src="../blob/main/wikipics/Galleryexample.jpg?raw=true" alt="Image example" width="50%">
-
-
-![Image example](../blob/main/wikipics/Galleryexample.jpg)
-
-[Til bilde](../blob/main/wikipics/Rpi.jpg)
-
-### ![Til bilde](../blob/main/wikipics/Rpi.jpg?raw=true)
-
-<img src="../blob/main/wikipics/Rpi.jpg?raw=true" alt="Til bilde" width="50%">
-
+<img src="../blob/main/wikipics/Galleryexample.jpg?raw=true" alt="Image example" width="100%">
 
 Photos and films are about your history, your own, your profession, your family or friends. Look after the photos respectfully to keep the memories of yourself and your community. Do you need more arguments, read about [[Digital Photo Albums, Piwigo and Open Source Software]]
 
