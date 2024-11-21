@@ -65,9 +65,9 @@ Windows is easy I guess, so here I will discuss the terminal login as most peopl
 ### Command line login
 
 After booting it will take a couple of minutes before the system has started up first time. You can check if is ready by sending the command:
-
+\`\`\`
  ping album.local
-
+\`\`\`
 When this returns a message: Unknown host - you should wait a bit. At some point it will return IP addresses like:
 
  64 bytes from 192.168.2.199: icmp_seq=1 ttl=64 time=5.320 ms
