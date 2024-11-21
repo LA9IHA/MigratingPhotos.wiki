@@ -26,7 +26,7 @@ If you expect to have a few thousand photos you probably need more disk place th
 
 We will discuss backup shopping under maintenance
 
-[[File:rpi.jpg|400px|thumb|center|Raspberry Pi in a box]]
+<img src="../blob/main/wikipics/rpi.jpg?raw=true" alt="Raspberry Pi in a box" width="400px">
 
 === Making the System Disk on the SD card ===
 
