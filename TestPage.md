@@ -4,9 +4,12 @@ This Wiki is about how to use the Piwigo digital album. It describes out how to 
 
 ## Why a digital Album
 
-![Image example](https://github.com/user-attachments/assets/8f70053d-2bd5-448a-8e7d-508a162810bd)
+
 
 ZZZZZZZZZZZ
+
+<img src="../blob/main/wikipics/Galleryexample.jpg?raw=true" alt="Image example" width="50%">
+
 
 ![Image example](../blob/main/wikipics/Galleryexample.jpg)
 
