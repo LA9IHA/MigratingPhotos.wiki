@@ -69,17 +69,17 @@ After booting it will take a couple of minutes before the system has started up 
  ping album.local
 ```
 When this returns a message: Unknown host - you should wait a bit. At some point it will return IP addresses like:
-
+```
  64 bytes from 192.168.2.199: icmp_seq=1 ttl=64 time=5.320 ms
-
+```
 Then Pi is ready and you can log in by typing this command in your command window:
-
+```
  ssh alfrondso@album.local
-
+```
 Note the computer is called album.local as you defined when you produced your SD card above. If you have called yourself some other name than alfrondso, use that.
 
 If you have re-installed the system, you could get an error as shown below:
-
+```
   @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
   @    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @
   @@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
@@ -93,11 +93,11 @@ If you have re-installed the system, you could get an error as shown below:
   Offending ECDSA key in /Users/alfrondso/.ssh/known_hosts:46
   Host key for album.local has changed and you have requested strict checking.
   Host key verification failed.
-
+```
 The error is thrown because your login before re-install generated digital keys and they no longer match. To fix this, delete the line in the file presented above:
-
+```
   Offending ECDSA key in /Users/alfrondso/.ssh/known_hosts:46
-
+```
 If all goes well, type inn the password on request and you are in your new server.
 
 I have provided a list of '''[[Linux commands|Linux commands]]''' if you want to learn more.
