@@ -34,11 +34,13 @@ We will discuss backup shopping under maintenance
 
 Download and start up your Raspberry Pi Imager on your working computer. Select the parameters similar to the ones shown below. Click Next.
 
-[[File:rpiimager.jpg|400px|thumb|center|Raspberry Pi Imager with parameters selected]]
+<img src="../blob/main/wikipics/Rpiimager.jpg?raw=true" alt="Raspberry Pi Imager with parameters selected" width="400px">
 
 Select Edit Settings in the dialogue
 
-[[File:rpiimagersettings.jpg|400px|thumb|center|Edit settings]]
+[[File:.jpg|400px|thumb|center|]]
+<img src="../blob/main/wikipics/Rpiimagersettings.jpg?raw=true" alt="Edit settings" width="400px">
+
 
 Define the settings. Her you name the little server, get a login name for admin user - and password. You can also select WiFi LAN.
 
