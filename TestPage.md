@@ -10,7 +10,10 @@ ZZZZZZZZZZZ
 
 ![Image example](../blob/main/wikipics/Access_type.jpg)
 
-[Til bilde](../blob/main/wikipics/Access_type.jpg)
+[Til bilde](../blob/main/wikipics/Rpi.jpg)
+
+![Til bilde](../blob/main/wikipics/Rpi.jpg)
+
 
 Photos and films are about your history, your own, your profession, your family or friends. Look after the photos respectfully to keep the memories of yourself and your community. Do you need more arguments, read about [[Digital Photo Albums, Piwigo and Open Source Software]]
 
