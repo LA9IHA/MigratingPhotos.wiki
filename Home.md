@@ -4,11 +4,7 @@ This Wiki is about how to use the Piwigo digital album. It describes out how to 
 
 ## Why a digital Album
 
-![Image example](https://github.com/user-attachments/assets/8f70053d-2bd5-448a-8e7d-508a162810bd)
-
-ZZZZZZZZZZZ
-
-![Image example](../blob/main/wikipics/Access_type.jpg)
+<img src="../blob/main/wikipics/Galleryexample.jpg?raw=true" alt="Image example" width="100%">
 
 Photos and films are about your history, your own, your profession, your family or friends. Look after the photos respectfully to keep the memories of yourself and your community. Do you need more arguments, read about [[Digital Photo Albums, Piwigo and Open Source Software]]
 
@@ -20,9 +16,10 @@ A well managed and curated album is a digital garden. People will enjoy your ted
 
 This Wiki is your go-to resources for how you operate the album. In case of trouble, go to the Piwigo forum for assistance and knowledge. Please share any deficiencies on the Wiki so we might keep it useful.
 
-| [![Computer](https://github.com/user-attachments/assets/4bfd4056-b23c-478a-84f8-2efab3f1d5ff)](../Computerinstallation) | ![Setup](https://github.com/user-attachments/assets/69fb0a97-6ae0-47a0-872c-e32c02cc3a1c) | ![Migrate](https://github.com/user-attachments/assets/f65a72b3-00e0-4699-a5a2-96719c7264cf) | ![Maintain](https://github.com/user-attachments/assets/76cd75d0-b359-4941-9963-9f2a8dd2f9f7) |
+| <a href= "../wiki/ComputerInstallation"><img src="../blob/main/wikipics/Computerbw.svg?raw=true" alt="Computer installation" width="50%"></a> | <a href= "../wiki/PiwigoSetup"><img src="../blob/main/wikipics/Setupbw.svg?raw=true" alt="Setting up Piwigo" width="50%"></a> |<a href="../wiki/MigratingFromOtherAlbums"><img src="../blob/main/wikipics/Migratebw.svg?raw=true" alt="Migrating from other albums" width="50%"></a> | <a href= "../wiki/Maintenance"><img src="../blob/main/wikipics/Maintainbw.svg?raw=true" alt="Maintaining albums and photos" width="50%"></a> | 
 |-----|-----|-----|-----|
-| [Computer installation](../wiki/Computerinstallation) | [Setting up Piwigo](../PiwigoSetup) | Migrating from other albums | Maintaining albums and photos |
+| [Computer Installation](../wiki/ComputerInstallation) | [Setting up Piwigo](../PiwigoSetup) | [Migrating from other albums](../MigratingFromOtherAlbums) | [Maintaining albums and photos](../Maintenance) |
+
 
 Please click the links below the icons to read more of each step.
 
