@@ -26,9 +26,9 @@ If you expect to have a few thousand photos you probably need more disk place th
 
 We will discuss backup shopping under maintenance
 
-<img src="../blob/main/wikipics/Rpi.jpg?raw=true" alt="Raspberry Pi in a box" width="400px">
+<img src="../blob/main/wikipics/Rpi.jpg?raw=true" alt="Raspberry Pi in a box" width="400px" align="center">
 
-=== Making the System Disk on the SD card ===
+### Making the System Disk on the SD card
 
 Download and start up your Raspberry Pi Imager on your working computer. Select the parameters similar to the ones shown below. Click Next.
 
