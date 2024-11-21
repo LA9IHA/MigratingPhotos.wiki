@@ -18,10 +18,7 @@ This Wiki is your go-to resources for how you operate the album. In case of trou
 
 | <a href= "../wiki/Computerinstallation"><img src="../blob/main/wikipics/Computerbw.svg?raw=true" alt="Computer installation" width="50%"></a> | <a href= "../wiki/PiwigoSetup"><img src="../blob/main/wikipics/Setupbw.svg?raw=true" alt="Setting up Piwigo" width="50%"></a> | <a href= "../wiki/Migrating from other albums"><img src="../blob/main/wikipics/Migratebw.svg?raw=true" alt="Migrating from other albums" width="50%"></a> | <a href= "../wiki/Maintenance"><img src="../blob/main/wikipics/Maintainbw.svg?raw=true" alt="Maintaining albums and photos" width="50%"></a> | 
 |-----|-----|-----|-----|
-| [Computer installation](../wiki/Computerinstallation) | [Setting up Piwigo](../PiwigoSetup) | Migrating from other albums | Maintaining albums and photos |
-
-
-
+| [Computer installation](../wiki/Computerinstallation) | [Setting up Piwigo](../PiwigoSetup) | [Migrating from other albums](../Migrating from other albums) | [Maintaining albums and photos](../Maintenance) |
 
 
 Please click the links below the icons to read more of each step.
