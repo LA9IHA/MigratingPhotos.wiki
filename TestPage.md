@@ -8,7 +8,7 @@ This Wiki is about how to use the Piwigo digital album. It describes out how to 
 
 ZZZZZZZZZZZ
 
-![Image example](../blob/main/wikipics/galleryexample.jpg)
+![Image example](../blob/main/wikipics/Galleryexample.jpg)
 
 [Til bilde](../blob/main/wikipics/Rpi.jpg)
 
