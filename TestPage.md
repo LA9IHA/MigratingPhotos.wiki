@@ -8,17 +8,14 @@
 
 It is both possible and feasible to use your own server for the album. There are a several options as discussed below.
 
-=== Raspberry Pi ===
+### Raspberry Pi
 
 By far the easiest is a small computer from Raspberry Pi, see https://www.raspberrypi.com/
 
-It has some pros and cons:
-{|  class="wikitable"
-|+
+## Pros and cons
 
-== Pros & Cons==
-| '''Pros'''|| '''Cons'''
-|-
+| Pros | Cons |
+|---|---|
 | 
 * Fairly cheap
 * Quiet
@@ -26,17 +23,16 @@ It has some pros and cons:
 * Low power
 * Good quality
 * Well documented
-* Active user base
- || 
+* Active user base 
+|
 * Limited capacity
 * Need to purchase bits and bops to have a running system
 * Keyboard, mouse and monitor not included (only needed when starting up anyway)
-* Many need to learn new stuff
-|}
+* Many need to learn new stuff |
 
-To learn how to set up a Raspberry Pi go to the '''[[RPi|RPi page]]'''
+To learn how to set up a Raspberry Pi go to the [RPi page](../wiki/RPi)
 
-=== Old re-used computer ===
+### Old re-used computer
 
 You can always recover an old computer for this purpose. Install Linux on it and it could yield many more years of service with a bit of luck.
 
