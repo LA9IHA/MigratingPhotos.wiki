@@ -1,44 +1,71 @@
-# Computer Installation
+# Hardware Options
 
-| <a href= "../wiki/ComputerInstallation"><img src="../blob/main/wikipics/Computerc.svg?raw=true" alt="Computer installation" width="100px"></a> | <a href= "../wiki/PiwigoSetup"><img src="../blob/main/wikipics/Setupbw.svg?raw=true" alt="Setting up Piwigo" width="50%"></a> |<a href="../wiki/MigratingFromOtherAlbums"><img src="../blob/main/wikipics/Migratebw.svg?raw=true" alt="Migrating from other albums" width="50%"></a> | <a href= "../wiki/Maintenance"><img src="../blob/main/wikipics/Maintainbw.svg?raw=true" alt="Maintaining albums and photos" width="50%"></a> | 
+| <a href= "../wiki/ComputerInstallation"><img src="../blob/main/wikipics/Computerc.svg?raw=true" alt="Computer installation" width="50%"></a> | <a href= "../wiki/PiwigoSetup"><img src="../blob/main/wikipics/Setupbw.svg?raw=true" alt="Setting up Piwigo" width="50%"></a> |<a href="../wiki/MigratingFromOtherAlbums"><img src="../blob/main/wikipics/Migratebw.svg?raw=true" alt="Migrating from other albums" width="50%"></a> | <a href= "../wiki/Maintenance"><img src="../blob/main/wikipics/Maintainbw.svg?raw=true" alt="Maintaining albums and photos" width="50%"></a> | 
 |-----|-----|-----|-----|
 | [Computer Installation](../wiki/ComputerInstallation) | [Setting up Piwigo](../PiwigoSetup) | [Migrating from other albums](../MigratingFromOtherAlbums) | [Maintaining albums and photos](../Maintenance) |
 
-## Preparing the installation
+## Your Own Server
 
-You can install Piwigo on a number of hardwares and operating systems. There are two main families suitable for most people:
+It is both possible and feasible to use your own server for the album. There are a several options as discussed below.
 
-* Linux/Mac derived from the Unix operation system
-* Microsoft Windows, proprietary operating system quite different from Unix standard
+=== Raspberry Pi ===
 
-The Piwigo installation will generally operate in the command window so windows software is not required. You will however be mildly exposed to some nuts and bolts of the computer scene.
+By far the easiest is a small computer from Raspberry Pi, see https://www.raspberrypi.com/
 
-There are many versions of Piwigo as it has developed over the years. You'll find them on https://piwigo.org/changelogs
+It has some pros and cons:
+{|  class="wikitable"
+|+
 
-## Hardware
+== Pros & Cons==
+| '''Pros'''|| '''Cons'''
+|-
+| 
+* Fairly cheap
+* Quiet
+* Small
+* Low power
+* Good quality
+* Well documented
+* Active user base
+ || 
+* Limited capacity
+* Need to purchase bits and bops to have a running system
+* Keyboard, mouse and monitor not included (only needed when starting up anyway)
+* Many need to learn new stuff
+|}
 
-If you want to play with an album to learn the technology, go right ahead and set up any computer you'd like. And old and ailing desktop or laptop of yesteryear is perfect. Put on a Linux of Debian or Ubuntu varieties and you'll be on your way.
+To learn how to set up a Raspberry Pi go to the '''[[RPi|RPi page]]'''
 
-For a production grade installation, you should select your hardware with more care. Make sure your hardware is from a reputable manufacturer with good quality components. Usually a Lenovo, Dell or Toshiba should do great. There are also a number of smaller footprint computers that could be interesting. Examples are Mini PC's or Raspberry Pi.
+=== Old re-used computer ===
 
-Don't worry about GHz on CPU and number of cores. 512MB RAM is plenty for family and small office installations. With a large user base you may need 4GB or perhaps more. Also, you need a suitable disk. If you are storing lots of Raw files and video, get the biggest you get. For jpg files you might settle for 1TB SSD disk.
+You can always recover an old computer for this purpose. Install Linux on it and it could yield many more years of service with a bit of luck.
 
-For more info on hardware, have a look at the page on '''[[Hardware options|Hardwareoptions]]'''.
+{|  class="wikitable"
+|+
+== Pros & Cons ==
+|-
+| '''Pros'''|| '''Cons'''
+|-
+| 
+* Cheap or free
+* Fills the need
+* Green - use instead of e-waste
+ || 
+* Should get a check-over before put into use
+* Uncertain remaining life span
+* Must install Operating system
+* Possible noise and power consumption issues
+|}
 
-### Required Software Install
+There are more variants of Linux - or distribution than I can list up. Unless you have some specific knowledge and preferences in this dopmain, I suggest a Ubuntu Server is the easiest path to success.
 
-Your choice of operating system determines some of the software you need. Here are some links:
+To learn how to set up a Linux system on an  [[UbuntuInstall|Ubuntu Install]] page
 
-* [Linux, Debian, Ubuntu, Raspberry Pi install](../wiki/Linuxinstall)
-* Mac
-* Windows
+=== Docker ===
 
-[Some words on ICT security you should read!](../wiki/ICTsecurity)
 
-## Next
+=== ISP, Cloud or virtual computer ===
 
-When your software is installed, continue to [Setting up Piwigo](../wiki/setup)
+== Back ==
 
-## Back
-
-[Home](../wiki/)
+'''[[install:|Computer installation]]'''
