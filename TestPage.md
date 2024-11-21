@@ -38,25 +38,23 @@ Download and start up your Raspberry Pi Imager on your working computer. Select 
 
 Select Edit Settings in the dialogue
 
-[[File:.jpg|400px|thumb|center|]]
 <img src="../blob/main/wikipics/Rpiimagersettings.jpg?raw=true" alt="Edit settings" width="400px">
-
 
 Define the settings. Her you name the little server, get a login name for admin user - and password. You can also select WiFi LAN.
 
-[[File:rpimagerparams.jpg|400px|thumb|center|Define parameters]]
+<img src="../blob/main/wikipics/Rpimagerparams.jpg?raw=true" alt="Define parameters" width="400px">
 
 You also need to go to the services tab and enable remote login from the terminal so You do not need monitor, mouse and keyboard for the Pi.
 
-[[File:sshserv.jpg|400px|thumb|center|Enable remote login service]]
+<img src="../blob/main/wikipics/Sshserv.jpg?raw=true" alt="Enable remote login service" width="400px">
 
 When done, click SAVE and answer YES to continue.
 
-[[File:rpiimagercreate.jpg|400px|thumb|center|Define parameters]]
+<img src="../blob/main/wikipics/Rpiimagercreate.jpg?raw=true" alt="Define parameters" width="400px">
 
 When you are told to remove the SD card from your computer you put it into the tiny slot under the Raspberry Pi. DO NOT HAVE POWER ON THE RASPBERRY PI YET.
 
-=== Booting up Raspberry Pi first time ===
+### Booting up Raspberry Pi first time
 
 When the SD card is installed, you can chose to log in in the command window or onto the windows service on the Pi.
 
@@ -64,7 +62,7 @@ You can chose between using monitor, keyboard and mouse to have a windows like e
 
 Windows is easy I guess, so here I will discuss the terminal login as most people find thast most trouble some. The advantage is that it is less clutter on your desk.
 
-==== Command line login ====
+### Command line login
 
 After booting it will take a couple of minutes before the system has started up first time. You can check if is ready by sending the command:
 
