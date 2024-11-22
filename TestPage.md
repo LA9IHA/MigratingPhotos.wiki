@@ -13,7 +13,7 @@
 | ls | List files. Some variants:<ul><li>ls -l List with all properties</li><li>ls -a || List all files including hidden</li><li>ls -l ./.* || Another way of listing hidden files in this directory</li></ul> |
 | touch | Make a file, e.g. touch test.txt |
 || pwd | Print working directory |
-| rm || Remove a file, eg rm sillyfile.txt removes sillyfile.txt Some varieties:<ul><li>rm -r ./* : Delete all files and sub directories under this directory</li><li>rm -r /var/www/html/album/* : Remove the files and sub directories under /var/www/html/album</li></ul> |
+| rm | Remove a file, eg rm sillyfile.txt removes sillyfile.txt Some varieties:<ul><li>rm -r ./* : Delete all files and sub directories under this directory</li><li>rm -r /var/www/html/album/* : Remove the files and sub directories under /var/www/html/album</li></ul> |
 | rmdir | Remove a directory. Will only work if directory is clear of all files, including hidden ones.|
 
 There are lots of Linux resources on the web. Still, if you want to get really good at it and want to spend a few hours a week during semester doing it, nothing beats the free course at Linux Foundation https://www.edx.org/learn/linux/the-linux-foundation-introduction-to-linux
