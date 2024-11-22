@@ -171,15 +171,16 @@ If you desire a Pi based system with more disk space and faster operation, you c
 
 Still, there are some suitable advice on the internet for those using a Pi 5:
 
-* [https://www.youtube.com/watch?v=B9OwWnAftb4| Install a disk onto a HAT drive]
-* [https://www.youtube.com/watch?v=5Su4u4G-VIk| Installing using the Argon case for a more enclosed system]
-* [https://argon40.com/en-gb/products/argon-neo-5-m-2-nvme-for-raspberry-pi-5| Example of a case with NMVe support] and [[Argon ONE v3/M.2 NVMe PCIe|My Argon setup]], including an NVMe SSD disk
-* [https://www.raspberrypi.com/products/m2-hat-plus/| bout the Raspberry orignial NVMe accessory]
+* [Install a disk onto a HAT drive](https://www.youtube.com/watch?v=B9OwWnAftb4)
+* [Installing using the Argon case for a more enclosed system](https://www.youtube.com/watch?v=5Su4u4G-VIk)
+* [Example of a case with NMVe support](https://argon40.com/en-gb/products/argon-neo-5-m-2-nvme-for-raspberry-pi-5)
+** [Argon ONE v3/M.2 NVMe PCIe](../My Argon setup), including an NVMe SSD disk
+* [About the Raspberry orignial NVMe accessory](https://www.raspberrypi.com/products/m2-hat-plus/)
 
-== Next task ==
+## Next task
 
-Now you can proceed to the next task: '''[[Linuxinstall|Linux, Debian, Ubuntu, Raspberry Pi install]]'''
+Now you can proceed to the next task: [Linux, Debian, Ubuntu, Raspberry Pi install](../Linuxinstall)
 
-== Back ==
+## Back
 
-'''[[Linuxinstall|Linux Install]]'''
+[Linux, Debian, Ubuntu, Raspberry Pi install](../Linuxinstall)
