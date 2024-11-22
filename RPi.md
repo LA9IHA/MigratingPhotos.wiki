@@ -100,24 +100,36 @@ The error is thrown because your login before re-install generated digital keys 
 ```
 If all goes well, type inn the password on request and you are in your new server.
 
-I have provided a list of '''[[Linux commands|Linux commands]]''' if you want to learn more.
+I have provided a list of [Linux commands](../Linuxcommands) if you want to learn more.
 
-==== Remote Windows Login ====
+#### Remote Windows Login
 
 Raspberry Pi has a windows system we can log into with our own computer. You can access this using the process after you have entered your server on SSH:
 
 1. Give the command
+```
  sudo raspi-config
+```
 2. Select
+```
  Interface Options.
+```
 3. Select
+```
  VNC
+```
 4. Select 
+```
  Yes
+```
 5. Select
+```
  Ok
+```
 6. Select
+```
  Finish.
+```
 
 Now, you can install a VNC viewer on your computer. It can be downloaded from https://www.realvnc.com/en/connect/download/viewer/
 
@@ -125,49 +137,50 @@ Rumors suggest this is no longer available. If so, check https://sourceforge.net
 
 Start it up and set up a new connection with VNC server with VNC server album.local and give it name Album. Input user name and password on the Pi and connect.
 
-[[File:Vncprop.jpg|400px|thumb|center|VNC properties for album.local]]
+<img src="../blob/main/wikipics/Vncprop.jpg?raw=true" alt="VNC properties for album.local" width="400px">
 
 When set up, connect to album.local using the VNC program. You will then enter the Window environment. It is a bit different from Mac and Microsoft but should not be too difficult.
 
-==== Windows login ====
+#### Windows login
 
 Connect mouse and keyboard to the large USB ports and the monitor to a HDMI port. You may need a converter to mini HDMI. Connect the power.
 
-[[File:rpistartup.jpg|400px|thumb|center|Raspberry Pi is starting up]]
+<img src="../blob/main/wikipics/Rpistartup.jpg?raw=true" alt="Raspberry Pi is starting up" width="400px">
 
 When the system is up and running, click the raspberry at the top and select config as shown:
 
-[[File:piconfig.jpg|400px|thumb|center|Configure you Pi]]
+<img src="../blob/main/wikipics/Piconfig.jpg?raw=true" alt="Configure you Pi" width="400px">
 
 Switch on the VNC service.
 
-[[File:configinterfaces.jpg|400px|thumb|center|Switch on the VNC]]
+<img src="../blob/main/wikipics/Configinterfaces.jpg?raw=true" alt="Switch on the VNC" width="400px">
 
-=== Remote Login ===
+### Remote Login
 
 To adjust the screen size on the VNC display you have to change the resolution on the remote display. Find where the resolution is set.
 
-[[File:navscreen.jpg|400px|thumb|center|Start changing the screen resolution]]
+<img src="../blob/main/wikipics/Navscreen.jpg?raw=true" alt="Start changing the screen resolution" width="400px">
 
 Then alter it to your preferences.
 
-[[File:screenRes.jpg|400px|thumb|center|Select your preferred resolution]]
+<img src="../blob/main/wikipics/ScreenRes.jpg?raw=true" alt="Select your preferred resolution" width="400px">
 
-== Large capacity Pi ==
+## Large capacity Pi
 
 If you desire a Pi based system with more disk space and faster operation, you could consider adding an NMVe SSD disk. This solid state disk is fast, no moving parts and reasonable priced up to say 500 GB. If you are happy to fork out a bit more, you can easily find a quality device at 2 TB. Larger units are also available but they come at a higher cost. If that is what you need, perhaps you should condsier your hardware choice first.
 
 Still, there are some suitable advice on the internet for those using a Pi 5:
 
-* [https://www.youtube.com/watch?v=B9OwWnAftb4| Install a disk onto a HAT drive]
-* [https://www.youtube.com/watch?v=5Su4u4G-VIk| Installing using the Argon case for a more enclosed system]
-* [https://argon40.com/en-gb/products/argon-neo-5-m-2-nvme-for-raspberry-pi-5| Example of a case with NMVe support] and [[Argon ONE v3/M.2 NVMe PCIe|My Argon setup]], including an NVMe SSD disk
-* [https://www.raspberrypi.com/products/m2-hat-plus/| bout the Raspberry orignial NVMe accessory]
+* [Install a disk onto a HAT drive](https://www.youtube.com/watch?v=B9OwWnAftb4)
+* [Installing using the Argon case for a more enclosed system](https://www.youtube.com/watch?v=5Su4u4G-VIk)
+* [Example of a case with NMVe support](https://argon40.com/en-gb/products/argon-neo-5-m-2-nvme-for-raspberry-pi-5)
+    * [My Argon setup, including an NVMe SSD disk](../ArgonONEv3M.2NVMe)
+* [About the Raspberry orignial NVMe accessory](https://www.raspberrypi.com/products/m2-hat-plus/)
 
-== Next task ==
+## Next task
 
-Now you can proceed to the next task: '''[[Linuxinstall|Linux, Debian, Ubuntu, Raspberry Pi install]]'''
+Now you can proceed to the next task: [Linux, Debian, Ubuntu, Raspberry Pi install](../Linuxinstall)
 
-== Back ==
+## Back
 
-'''[[Linuxinstall|Linux Install]]'''
+[Linux, Debian, Ubuntu, Raspberry Pi install](../Linuxinstall)
