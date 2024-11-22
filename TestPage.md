@@ -174,7 +174,7 @@ Still, there are some suitable advice on the internet for those using a Pi 5:
 * [Install a disk onto a HAT drive](https://www.youtube.com/watch?v=B9OwWnAftb4)
 * [Installing using the Argon case for a more enclosed system](https://www.youtube.com/watch?v=5Su4u4G-VIk)
 * [Example of a case with NMVe support](https://argon40.com/en-gb/products/argon-neo-5-m-2-nvme-for-raspberry-pi-5)
-** [Argon ONE v3/M.2 NVMe PCIe](../My Argon setup), including an NVMe SSD disk
+    * [My Argon setup, including an NVMe SSD disk](../ArgonONEv3M.2NVMe)
 * [About the Raspberry orignial NVMe accessory](https://www.raspberrypi.com/products/m2-hat-plus/)
 
 ## Next task
