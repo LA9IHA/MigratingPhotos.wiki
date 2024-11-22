@@ -137,35 +137,35 @@ Rumors suggest this is no longer available. If so, check https://sourceforge.net
 
 Start it up and set up a new connection with VNC server with VNC server album.local and give it name Album. Input user name and password on the Pi and connect.
 
-[[File:Vncprop.jpg|400px|thumb|center|VNC properties for album.local]]
+<img src="../blob/main/wikipics/Vncprop.jpg?raw=true" alt="VNC properties for album.local" width="400px">
 
 When set up, connect to album.local using the VNC program. You will then enter the Window environment. It is a bit different from Mac and Microsoft but should not be too difficult.
 
-==== Windows login ====
+#### Windows login
 
 Connect mouse and keyboard to the large USB ports and the monitor to a HDMI port. You may need a converter to mini HDMI. Connect the power.
 
-[[File:rpistartup.jpg|400px|thumb|center|Raspberry Pi is starting up]]
+<img src="../blob/main/wikipics/Rpistartup.jpg?raw=true" alt="Raspberry Pi is starting up" width="400px">
 
 When the system is up and running, click the raspberry at the top and select config as shown:
 
-[[File:piconfig.jpg|400px|thumb|center|Configure you Pi]]
+<img src="../blob/main/wikipics/Piconfig.jpg?raw=true" alt="Configure you Pi" width="400px">
 
 Switch on the VNC service.
 
-[[File:configinterfaces.jpg|400px|thumb|center|Switch on the VNC]]
+<img src="../blob/main/wikipics/Configinterfaces.jpg?raw=true" alt="Switch on the VNC" width="400px">
 
-=== Remote Login ===
+### Remote Login
 
 To adjust the screen size on the VNC display you have to change the resolution on the remote display. Find where the resolution is set.
 
-[[File:navscreen.jpg|400px|thumb|center|Start changing the screen resolution]]
+<img src="../blob/main/wikipics/Navscreen.jpg?raw=true" alt="Start changing the screen resolution" width="400px">
 
 Then alter it to your preferences.
 
-[[File:screenRes.jpg|400px|thumb|center|Select your preferred resolution]]
+<img src="../blob/main/wikipics/ScreenRes.jpg?raw=true" alt="Select your preferred resolution" width="400px">
 
-== Large capacity Pi ==
+## Large capacity Pi
 
 If you desire a Pi based system with more disk space and faster operation, you could consider adding an NMVe SSD disk. This solid state disk is fast, no moving parts and reasonable priced up to say 500 GB. If you are happy to fork out a bit more, you can easily find a quality device at 2 TB. Larger units are also available but they come at a higher cost. If that is what you need, perhaps you should condsier your hardware choice first.
 
