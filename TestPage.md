@@ -1,4 +1,4 @@
-# Computer Installation
+# Raspberry Pi
 
 | <a href= "../wiki/ComputerInstallation"><img src="../blob/main/wikipics/Computerc.svg?raw=true" alt="Computer installation" width="50%"></a> | <a href= "../wiki/PiwigoSetup"><img src="../blob/main/wikipics/Setupbw.svg?raw=true" alt="Setting up Piwigo" width="50%"></a> |<a href="../wiki/MigratingFromOtherAlbums"><img src="../blob/main/wikipics/Migratebw.svg?raw=true" alt="Migrating from other albums" width="50%"></a> | <a href= "../wiki/Maintenance"><img src="../blob/main/wikipics/Maintainbw.svg?raw=true" alt="Maintaining albums and photos" width="50%"></a> | 
 |-----|-----|-----|-----|
@@ -100,24 +100,36 @@ The error is thrown because your login before re-install generated digital keys 
 ```
 If all goes well, type inn the password on request and you are in your new server.
 
-I have provided a list of '''[[Linux commands|Linux commands]]''' if you want to learn more.
+I have provided a list of [Linux commands](../Linuxcommands) if you want to learn more.
 
-==== Remote Windows Login ====
+#### Remote Windows Login
 
 Raspberry Pi has a windows system we can log into with our own computer. You can access this using the process after you have entered your server on SSH:
 
 1. Give the command
+```
  sudo raspi-config
+```
 2. Select
+```
  Interface Options.
+```
 3. Select
+```
  VNC
+```
 4. Select 
+```
  Yes
+```
 5. Select
+```
  Ok
+```
 6. Select
+```
  Finish.
+```
 
 Now, you can install a VNC viewer on your computer. It can be downloaded from https://www.realvnc.com/en/connect/download/viewer/
 
