@@ -21,4 +21,4 @@ There are lots of Linux resources on the web. Still, if you want to get really g
 
 ## Back
 
-[Home](../)
+[Home](../wiki/)
