@@ -93,7 +93,7 @@ This file should contain
 ```
 To close the file, press CTRL-x and answer Y to confirm saving the file. Now you check this in your browser: http://album.local/test.php
 
-<img src="../blob/main/wikipics/Phpconfs.jpg?raw=true" alt="Some of PHP config file showing the location of php.ini" width="400px">
+<img src="../blob/main/wikipics/Phpconfs.jpg?raw=true" alt="Some of PHP config file showing the location of php.ini">
 
 You now need to extend the file size of files you can upload. Asuming you have php.ini at the location indicted. Open the config file:
 ```
