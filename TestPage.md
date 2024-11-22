@@ -93,7 +93,7 @@ This file should contain
 ```
 To close the file, press CTRL-x and answer Y to confirm saving the file. Now you check this in your browser: http://album.local/test.php
 
-[[File:Phpconfs.jpg|600px|thumb|center|Some of PHP config file showing the location of php.ini]]
+<img src="../blob/main/wikipics/Phpconfs.jpg?raw=true" alt="Some of PHP config file showing the location of php.ini" width="400px">
 
 You now need to extend the file size of files you can upload. Asuming you have php.ini at the location indicted. Open the config file:
 ```
@@ -151,7 +151,7 @@ You should probably have a better password and keep it for the next session.
 
 Log out of the server as we are done here.
 
-Proceed to '''[[setup:|Setting up Piwigo]]'''
+Proceed to [Setting up Piwigo](../wiki/PiwigoSetup)
 
 ## Raspberry Pi stuff
 
@@ -168,28 +168,28 @@ sudo python3 -m venv album
 Here, the environment is called album.
 
 To start working in the album:
-
- cd album
- source bin/activate
-
+```
+cd album
+source bin/activate
+```
 Now you can see that you are in the album by the change of command line:
-
+```
 (album) alfrondso@album:~/album $
-
+```
 You can chose to have the python files in the album directory or chose to cd to where they are.
 
-==== Python modules ====
+#### Python modules
 
 You can install external modules within the environment. This is performed with the command pip3. An example is installing the module openpyxl allowing you to manipulate Excel files:
-
- pip3 install openpyxl mysql mysql-connector-python datetime pandas
-
-=== Enable VNC from terminal ===
+```
+pip3 install openpyxl mysql mysql-connector-python datetime pandas
+```
+### Enable VNC from terminal
 
 This little procedure makes it possible for you to prepare Raspberry Pi without ever connecting keyboard and mouse. Open raspi-config with the following line:
-
- sudo raspi-config
-
+```
+sudo raspi-config
+```
 Navigate to Interface Options. Press Enter to select.
 
 Select VNC. Press Enter to select.
@@ -198,6 +198,6 @@ Under Would you like the VNC Server to be enabled?, highlight <Yes> and press En
 
 Press Enter to return to the menu. Press Esc to exit raspi-config.
 
-== Back ==
+## Back
 
-'''[[install:|Computer installation]]'''
+[Computer Installation](../wiki/ComputerInstallation)
