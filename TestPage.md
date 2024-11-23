@@ -57,11 +57,11 @@ Now you should be up and running.
 
 Now is the time to set up the Piwigo package you have installed. Start by opening a browser on your computer and go to http://album.local/album/
 
-<img src="../blob/main/wikipics/Piwigoinit.jpg?raw=true" alt="Startupscreen of Piwigo. Set database, user and admin="400px">
+<img src="../blob/main/wikipics/Piwigoinit.jpg?raw=true" alt="Startupscreen of Piwigo. Set database, user and admin width="400px">
 
 In this form you define the database login credentials we defined under Database setup. We also set up an admin account. Please do not make it too easy for hackers. Names like root or admin is a bad idea. Another thing, use localhost as hostnname.
 
-<img src="../blob/main/wikipics/Piwigocomplete.jpg?raw=true" alt="Piwigo is now installed="400px">
+<img src="../blob/main/wikipics/Piwigocomplete.jpg?raw=true" alt="Piwigo is now installed width="400px">
 
 ## Workaround for bugs
 
