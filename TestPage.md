@@ -1,121 +1,70 @@
-# Setting up Piwigo
+# Migrating from Other Albums
 
-| <a href= "../wiki/ComputerInstallation"><img src="../blob/main/wikipics/Computerbw.svg?raw=true" alt="Computer installation" width="50%"></a> | <a href= "../wiki/PiwigoSetup"><img src="../blob/main/wikipics/Setupc.svg?raw=true" alt="Setting up Piwigo" width="50%"></a> |<a href="../wiki/MigratingFromOtherAlbums"><img src="../blob/main/wikipics/Migratebw.svg?raw=true" alt="Migrating from other albums" width="50%"></a> | <a href= "../wiki/Maintenance"><img src="../blob/main/wikipics/Maintainbw.svg?raw=true" alt="Maintaining albums and photos" width="50%"></a> | 
+| <a href= "../wiki/ComputerInstallation"><img src="../blob/main/wikipics/Computerbw.svg?raw=true" alt="Computer installation" width="50%"></a> | <a href= "../wiki/PiwigoSetup"><img src="../blob/main/wikipics/Setupbw.svg?raw=true" alt="Setting up Piwigo" width="50%"></a> |<a href="../wiki/MigratingFromOtherAlbums"><img src="../blob/main/wikipics/Migratec.svg?raw=true" alt="Migrating from other albums" width="50%"></a> | <a href= "../wiki/Maintenance"><img src="../blob/main/wikipics/Maintainbw.svg?raw=true" alt="Maintaining albums and photos" width="50%"></a> | 
 |-----|-----|-----|-----|
 | [Computer Installation](../wiki/ComputerInstallation) | [Setting up Piwigo](../wiki/PiwigoSetup) | [Migrating from other albums](../wiki/MigratingFromOtherAlbums) | [Maintaining albums and photos](../wiki/Maintenance) |
 
-## Purpose ##
+## Purpose
 
-This section covers the work to do from having an installed server until you have a working system. Here are the items to consider when getting your album ready.
+For the reader who has an existing album on disk, in another application, web app or similar, the pictures must be moved from where they are to Piwigo. When at some future point in time you may wish to extract pictures from Piwigo to another storage for a number of reasons, another migration is called for.
 
-## Reader prerequisites
+Migration is about moving all data from an existing album to Piwigo. You may have supporting data like comments, names etc you wish to maintain. Moving those along with the images can be a significant job.
 
-You should be familiar with computers and not shy away from working in the terminal mode.
+This section describes how such migrations might be carried out.
 
-Readers knowing Python have an advantage but is is not mandatory.
+## Migration Plan
 
-## Download the Piwigo System install package
+This is the phase where lots of times may be spent. The scope of your migration is as large or as small as you like. The inconvenient truth is that after you have migrated and started adding new photos to your new album, there is no going back. You just cannot do a second migration without loosing new items added after your migration. You may try to recall what was added but it gets in-manageable as time goes on, and if there is more than one person adding photos, the grace period - if it ever existed is very short. Maybe, if you are lucky, you may be able to add some forgotten data. Don't hope for anything more.
 
-Go to https://piwigo.org/changelogs and download the version you wish. If you want to test out the bleeding edge, go for latest&greatest. Currently 14.4.0. If you desire more stability, try the latest of the previous branch, currently 13.8.0
+So, you need a plan.
 
-## Install the package
+There are several elements to the plan you need to consider:
 
-### Copy the installation file to your server
+* Are there any hard time constraint? Is your current provider cutting you off, has your old system broken, are there new circumstances or is the time window non-critical
+* What do you want to migrate, everything, are there metadata you no longer need, are there sub-albums you can axe
+* Is the structure of your current solution known to you and accessible or do you need to do some reverse engineering or purchase a backup or download package
+* Do you have the technical knowledge now to solve all this or do you need help
+* What do you need to change in the scripts and structure provided in this Wiki
 
-Log in to the server with ssh and proceed to the Download directory:
-```
-cd ~/Downloads/
-```
-Download the piwigo package to the server.
-```
-wget -O piwigo.zip https://piwigo.org/download/dlcounter.php?code=latest
-```
-we need to remove the test.php site described under _[Linux, Debian, Ubuntu, Raspberry Pi install](../wiki/Linuxinstall)_. It is a security risk. Save the page on your computer for your own reference and type in
-```
-sudo rm /var/www/html/test.php
-```
-Then move the installation file to where the application should live :
-```
-sudo mv piwigo.zip /var/www/html
-```
-Then go to the directory and unpack it:
-```
-cd /var/www/html
-sudo unzip piwigo.zip
-```
-Move the code to an album directory:
-```
-sudo mv piwigo album
-```
-Now, you have to hand over the ownership of the files to the web server:
-```
-sudo chown -R www-data:www-data ./*
-```
-Now you should be up and running.
+When you understand what you want and how to get it, it is then a job.
 
-### Setup Piwigo System
+Also, do not expect to do the migration in one swoosh and done. You have to test the scripts, very likely adapt them to your need and re-run. If you have a suitable server you can re-do it multiple times, test and see how it looks like before the final migration. If you have not got anything to do a test run on, I have benefited from a [[RPi|Raspberry Pi]]. I have a model 5 but a 4 or perhaps even a 3 should do. Put on an external USB disk if you need to play with lots of data. I usually set up a new Raspberry Pi in 15 - 20 minutes. Use the [[Master Checklist|Checklists]], they also have sub-checklists if you need to redo the exercise.
 
-Now is the time to set up the Piwigo package you have installed. Start by opening a browser on your computer and go to http://album.local/album/
+When you are prepared and have performed all the tests, then run your migration. Depending on your setup and volume, it could be done in less then an hour or perhaps for large chunks of data across the internet, it could be a whole weekend where your input may be 30 minutes so it is plenty of time to go out and play.
 
-<img src="../blob/main/wikipics/Piwigoinit.jpg?raw=true" alt="Startupscreen of Piwigo. Set database, user and admin" width="600px">
+## Migration Workflow
 
-In this form you define the database login credentials we defined under Database setup. We also set up an admin account. Please do not make it too easy for hackers. Names like root or admin is a bad idea. Another thing, use localhost as hostnname.
+Each task may be implemented by functions in the source system or Piwigo or there could be Python or SQL scripts to be executed. This will be explained in the pages describing each workflow item below the illustration under. The exact scripts are of course determined by your source system. You should therefore expect to adjust your system and tweak it a bit. Therefore you may run this process multiple times before you are totally happy.
 
-<img src="../blob/main/wikipics/Piwigocomplete.jpg?raw=true" alt="Piwigo is now installed" width="600px">
+<img src="../blob/main/wikipics/MigrationPhases.png?raw=true" alt="Workflow items and tasks in the migration phase" width="400px">
 
-## Workaround for bugs
+First, get the Python scripts you need to perform migration tasks. Se chapter below.
 
-I am sorry to say that Piwigo also have their fair share of bugs. Here follows a list of known ones and their workaround.
+Now, you should proceed through the workflow items in sequence:
 
-### 14.4.0 Synchronize error
+# '''[[Export at Source:|Export photos and albums at source]]'''
+# '''[[Import photos and albums:|Import photos and albums]]'''
+# '''[[Populate metadata:|Populate metadata]]'''
+# '''[[Go Live:|Go Live]]'''
 
-You get an error after synchronize a lot of files. To avoid this, follow this procedure:
+## Migrating Photos Package
 
-* Log into your server using ssh and fetch the fix file:
-```
-wget https://raw.githubusercontent.com/Piwigo/Piwigo/14.x/include/functions_metadata.inc.php
-```
-* When file is downloaded, move it to the corrext location:
-```
-sudo mv functions_metadata.inc.php /var/www/html/album/include/
-```
-* And give the right ownership
-```
-sudo chown www-data:www-data /var/www/html/album/include/functions_metadata.inc.php
-```
-**Note!** In this example we assume your album program is located in /var/www/html/album/ If this is not correct, you have to use your path instead in the lines above.
+I have prepared a number of scripts for you. Some Python and some SQL for the database. They are available for download at https://github.com/LA9IHA/MigratingPhotos/tree/main
 
-When all done and successful, you are now ready to proceed to **[Migrating from other albums](../wiki/MigratingFromOtherAlbums)**
+The migration files should be downloaded to your computer, not the server as we are about to extract your source data.
 
-## Remaining notes
+The easiest way of getting them is to press the green code button and download the zip file as shown below.
 
-[Modules](../wiki/Modules)
+<img src="../blob/main/wikipics/ithubdownload.jpg?raw=true" alt="Downloading the Python scripts for migration" width="600px">
 
-Congratulations, you have now installed your Piwigo. There are now two routes forward:
+When opening the zip file you are provided three directories, one for the HighStage album and another one for an old Gallery album. In addition there is one that is intended for your Piwigo server. You may want to explore both Highstage and Gallery directories. Feel free to study the Python scripts. If they are illegible, get a bit up to speed on [[PythonPrimer|Python Primer]].
 
-1. Start adding photos
-1. [Migrating from other albums](../wiki/MigratingFromOtherAlbums)
+There are so many source systems, I simply cannot cover them all. I encourage you to find the example fitting best to your need. You may have to steal a bit from both. Then, I hope you will help to share them here and we will make another migration page for your source to the benefit of future readers.
 
-Album på https://piwigo.org/guides/install/manual
+I recommend you to select the most suitable migration directory, whether that is Gellery or Highstage. Your chosen directory should be renamed **transfer**. Then you can delete the other two directories for tidiness.
 
-Plugins:
-- Community
-- VideoJS
-- Physical Photo Move
-- Rotate Image
-- VideoJS
-
-Plugin mods:
-```
-rotateImage:
-```
-I fil _/var/www/html/album/plugins/rotateImage/rotate_image.tpl_
-```
-{foreach from=$angles item=angle}
-      <!-- option value="{$angle.value}" {if $saved_angle eq $angle.value}selected="selected"{/if}>{$angle.name}</option -->
-      <option value="{$angle.value}">{$angle.name}</option>
-```
+When done, we will proceed with collecting the source files and their meta data. This is a bit of a job and require some work under the hood. Do not feel intimidated but lets bravely forward to '''[[Export at Source:|Export photos and albums at source]]'''
 
 ## Back
 
-[Hardware options](../wiki/)
+[Home](../wiki/)
