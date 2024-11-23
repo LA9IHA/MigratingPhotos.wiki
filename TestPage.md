@@ -93,10 +93,11 @@ When all done and successful, you are now ready to proceed to **[Migrating from 
 
 Congratulations, you have now installed your Piwigo. There are now two routes forward:
 
-# Start adding photos
-[Migrating from other albums](../wiki/MigratingFromOtherAlbums)
+1. Start adding photos
+1. [Migrating from other albums](../wiki/MigratingFromOtherAlbums)
 
-Album p<C3><A5> https://piwigo.org/guides/install/manual
+Album på https://piwigo.org/guides/install/manual
+
 Plugins:
 - Community
 - VideoJS
@@ -107,7 +108,7 @@ Plugins:
 Plugin mods:
 - rotateImage:
 
-I fil /var/www/html/album/plugins/rotateImage/rotate_image.tpl
+I fil _/var/www/html/album/plugins/rotateImage/rotate_image.tpl_
 ```
 {foreach from=$angles item=angle}
       <!-- option value="{$angle.value}" {if $saved_angle eq $angle.value}selected="selected"{/if}>{$angle.name}</option -->
