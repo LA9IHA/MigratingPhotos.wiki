@@ -7,28 +7,12 @@
 | Item | Description | Status |
 |---|---|---|
 | [Server install checklist](../wiki/ServerInstallChecklist) | Server install checklist | |
-| [](../wiki/) | [](../wiki/) | [](../wiki/) |
-| [](../wiki/) | [](../wiki/) | [](../wiki/) |
-| [](../wiki/) | [](../wiki/) | [](../wiki/) |
-
-
-
-| [[Application installatiom Checklist|Application]] || Application installatiom Checklist ||
-|-
-| [[Piwigo install checklist|Piwigo]] || Piwigo Install Checklist ||
-|-
-| [[Migration checklist|Migration]] || Migration Checklist ||
-|-
-| [[Metadata transfer checklist|Metadata]] || Metadata Transfer Checklist ||
-|-
-| [[Go-live checklist|Go Live]] || Prepare and hand over the system for users || 
-|-
-| Example || Example || Example
-|-
-|}
-
-
-
+| [Application installation Checklist](../wiki/ApplicationInstallChecklist) | Application installation Checklist |  |
+| [Piwigo install checklist](../wiki/PiwigoInstallChecklist) |  |  |
+| [Migration checklist](../wiki/MigrationChecklist) | Migration checklist |  |
+| [Metadata transfer checklist](../wiki/MetadataTransferChecklist) | Metadata Transfer Checklist |  |
+| [Go-live checklist](../wiki/GoliveChecklist) | Prepare and hand over the system for users |  |
+| [Example](../wiki/) | Example |  |
 
 ## Back
 
