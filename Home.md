@@ -29,13 +29,13 @@ To administrate a web site like Piwigo, it is a benefit having some technical ac
 
 Of course not everybody has had then opportunity to obtain such skills and here are a few pointers to get up a bit from scratch. The purpose is to make you understand the code presented and then bravely make adjustments yourself.
 
-* [Python Primer](../PythonPrimer)
-* [SQL Primer](../SqlPrimer)
-* [Linux Primer](../Linux_commands)
+* [Python Primer](../wiki/PythonPrimer)
+* [SQL Primer](../wiki/SqlPrimer)
+* [Linux Primer](../wiki/Linux_commands)
 
 # Implementation Checklist
 
-I have prepared some checklists you can print out and follow progress when installing Piwigo, migrating and go-live. You will find it on [Master Checklist](../MasterChecklist)
+I have prepared some checklists you can print out and follow progress when installing Piwigo, migrating and go-live. You will find it on [Master Checklist](../wiki/MasterChecklist)
 
 # Feedback and involvement
 
