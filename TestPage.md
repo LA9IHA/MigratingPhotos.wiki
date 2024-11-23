@@ -24,7 +24,7 @@ To run this primer, we need to create a database:
 ```
 CREATE DATABASE IF NOT EXISTS ornithology;
 connect ornithology;
-
+```
 Now you have created the database and connected to it.
 
 ### Create user
