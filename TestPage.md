@@ -42,14 +42,14 @@ First, get the Python scripts you need to perform migration tasks. Se chapter be
 
 Now, you should proceed through the workflow items in sequence:
 
-# '''[[Export at Source:|Export photos and albums at source]]'''
-# '''[[Import photos and albums:|Import photos and albums]]'''
-# '''[[Populate metadata:|Populate metadata]]'''
-# '''[[Go Live:|Go Live]]'''
+* [Export photos and albums at source](../wiki/ExportAtSource)
+* [Import photos and albums](../wiki/ImportPhotosAlbums)
+* [Populate metadata](../wiki/PopulateMetadata)
+* [Go Live](../wiki/GoLive)
 
 ## Migrating Photos Package
 
-I have prepared a number of scripts for you. Some Python and some SQL for the database. They are available for download at https://github.com/LA9IHA/MigratingPhotos/tree/main
+I have prepared a number of scripts for you. Some Python and some SQL for the database. They are available for download at _https://github.com/LA9IHA/MigratingPhotos/tree/main_
 
 The migration files should be downloaded to your computer, not the server as we are about to extract your source data.
 
@@ -57,13 +57,13 @@ The easiest way of getting them is to press the green code button and download t
 
 <img src="../blob/main/wikipics/ithubdownload.jpg?raw=true" alt="Downloading the Python scripts for migration" width="600px">
 
-When opening the zip file you are provided three directories, one for the HighStage album and another one for an old Gallery album. In addition there is one that is intended for your Piwigo server. You may want to explore both Highstage and Gallery directories. Feel free to study the Python scripts. If they are illegible, get a bit up to speed on [[PythonPrimer|Python Primer]].
+When opening the zip file you are provided three directories, one for the HighStage album and another one for an old Gallery album. In addition there is one that is intended for your Piwigo server. You may want to explore both Highstage and Gallery directories. Feel free to study the Python scripts. If they are illegible, get a bit up to speed on [Python Primer](../wiki/PythonPrimer).
 
 There are so many source systems, I simply cannot cover them all. I encourage you to find the example fitting best to your need. You may have to steal a bit from both. Then, I hope you will help to share them here and we will make another migration page for your source to the benefit of future readers.
 
-I recommend you to select the most suitable migration directory, whether that is Gellery or Highstage. Your chosen directory should be renamed **transfer**. Then you can delete the other two directories for tidiness.
+I recommend you to select the most suitable migration directory, whether that is Gallery or Highstage. Your chosen directory should be renamed **transfer**. Then you can delete the other two directories for tidiness.
 
-When done, we will proceed with collecting the source files and their meta data. This is a bit of a job and require some work under the hood. Do not feel intimidated but lets bravely forward to '''[[Export at Source:|Export photos and albums at source]]'''
+When done, we will proceed with collecting the source files and their meta data. This is a bit of a job and require some work under the hood. Do not feel intimidated but lets bravely forward to **[Export photos and albums at source](../wiki/ExportAtSource)**
 
 ## Back
 
