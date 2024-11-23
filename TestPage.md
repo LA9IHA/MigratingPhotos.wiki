@@ -30,7 +30,7 @@ Download the piwigo package to the server.
 ```
 wget -O piwigo.zip https://piwigo.org/download/dlcounter.php?code=latest
 ```
-we need to remove the test.php site described under [[Linuxinstall|Computer Installation]]. It is a security risk. Save the page on your computer for your own reference and type in
+we need to remove the test.php site described under _[Linux, Debian, Ubuntu, Raspberry Pi install](../wiki/Linuxinstall)_. It is a security risk. Save the page on your computer for your own reference and type in
 ```
 sudo rm /var/www/html/test.php
 ```
