@@ -160,9 +160,9 @@ python3 makestr.py Put me together
 ```
 To be able to do something with the paramters:
 
- Put
- me
- together
+Put<br>
+me<br>
+together<br>
 
 You need to bring them into the program. One way of doing this is shown below:
 ```
