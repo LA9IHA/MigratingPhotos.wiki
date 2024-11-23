@@ -31,7 +31,7 @@ Of course not everybody has had then opportunity to obtain such skills and here 
 
 * [Python Primer](../wiki/PythonPrimer)
 * [SQL Primer](../wiki/SqlPrimer)
-* [Linux Primer](../wiki/Linux_commands)
+* [Linux Primer](../wiki/Linuxcommands)
 
 # Implementation Checklist
 
