@@ -136,29 +136,28 @@ print('Old man, you know you are ', me.getMyAge())
 The line starting with def __init ... is the constructor. This code will be executed automatically when the class is initiated on your system.
 
 You can now make a class that inherits myClass and see what we can do. First store the class above in a file myclass.py. Then we make a new class in a separate file, newclass.py. 
+```
+from myclass import myClass
+class newClass(myClass):
+  def __init__(self):
+  super().__init__()    
+  def setMyAge(self, yrs):
+    self.age = yrs	
+  def birthyear (self):
+    year = datetime.date.today().year
+    return (year - self.age)	 
+me = newClass()
+me.setMyAge(12)
+print ('I was born in ', me.birthyear())
+```
+Here the line _super().__init__()_ executes the constructor of the inherited class. This is performed in the constructor of this class.
 
- from myclass import myClass
- class newClass(myClass):
-   def __init__(self):
-   super().__init__()    
-   def setMyAge(self, yrs):
-     self.age = yrs	
-   def birthyear (self):
-     year = datetime.date.today().year
-     return (year - self.age)	 
- me = newClass()
- me.setMyAge(12)
- print ('I was born in ', me.birthyear())
-
-
-Here the line super().__init__() executes the constructor of the inherited class. This is performed in the constructor of this class.
-
-== Parameter from command ==
+## Parameter from command
 
 You may want to add parameters with your Python command. An example could be
-
- python3 makestr.py Put me together
-
+```
+python3 makestr.py Put me together
+```
 To be able to do something with the paramters:
 
 # Put
@@ -166,30 +165,30 @@ To be able to do something with the paramters:
 # together
 
 You need to bring them into the program. One way of doing this is shown below:
-
- if __name__ == "__main__":  # This is usually at the bottom of the script.
-   if len(sys.argv) > 1:     # Check if there are any parameters
-       mystr = ''
-       for n in range (1, len(sys.argv)) # Get each parameter in turn
-          mystr = mystr + sys.argv[n]    # and concatinate them
-       print (mystr)                     # When done, print the string
-
-== Installing modules ==
+```
+if __name__ == "__main__":  # This is usually at the bottom of the script.
+  if len(sys.argv) > 1:     # Check if there are any parameters
+      mystr = ''
+      for n in range (1, len(sys.argv)) # Get each parameter in turn
+         mystr = mystr + sys.argv[n]    # and concatinate them
+      print (mystr)                     # When done, print the string
+```
+## Installing modules
 
 There are a vast amount of modules that can be plugged into a Python script. They are imported to the python script you have by the line
-
- import openpyxl
-
+```
+import openpyxl
+```
 This will include the module openpyxl that enables you to read and write Excel files. First time you run this code on a new system, the module is lacking on the computer and it must be fetched from the internet. This is done with a command in the terminal window:
-
- pip3 install openpyxl
-
+```
+pip3 install openpyxl
+```
 You need to do this once only for each module you need.
 
-== Learning more ==
+## Learning more
 
 This is a large topic handled rather briefly here. You should be able to navigate in the code in the scripts provided. If you wish to learn more, there is an excellent free course at: '''https://www.w3schools.com/python/default.asp'''
 
 == Back ==
 
-'''[[Main_Page|Main Page]]'''
+[Home](../wiki/)
