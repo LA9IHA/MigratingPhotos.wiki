@@ -1,193 +1,286 @@
-# Python Primer
+# SQL Primer
 
 | <a href= "../wiki/ComputerInstallation"><img src="../blob/main/wikipics/Computerbw.svg?raw=true" alt="Computer installation" width="50%"></a> | <a href= "../wiki/PiwigoSetup"><img src="../blob/main/wikipics/Setupbw.svg?raw=true" alt="Setting up Piwigo" width="50%"></a> |<a href="../wiki/MigratingFromOtherAlbums"><img src="../blob/main/wikipics/Migratec.svg?raw=true" alt="Migrating from other albums" width="50%"></a> | <a href= "../wiki/Maintenance"><img src="../blob/main/wikipics/Maintainbw.svg?raw=true" alt="Maintaining albums and photos" width="50%"></a> | 
 |-----|-----|-----|-----|
 | [Computer Installation](../wiki/ComputerInstallation) | [Setting up Piwigo](../wiki/PiwigoSetup) | [Migrating from other albums](../wiki/MigratingFromOtherAlbums) | [Maintaining albums and photos](../wiki/Maintenance) |
 
-## Python on the Piwigo Server
+## SQL for beginners
 
-If have followed the installation instructions for Linux or Raspberry Pi, you have Python version 3 installed.
+SQL - Structured Query Language is a way to inject and retrieve data from a database. It assumes the precence of a data model where data is organized in a number of tables, and each having a number of coloumns.
 
-Python is a modern programming language with a large user pool and therefore lots of modules and add ons.
+Each coloumn holds data of a specific type like tekst, integer, real etc.
 
-You can download Python from https://www.python.org Before you jump over there, you should check on your computer if you allready have it. Start the command window or terminal and type
-```
-python3 --version
-```
-That will give you a response on which Python version you have installed. Latest version at the time of writing is 3.12.4 but new versions are released regularly.
+A database holds a number of tables with related data.
 
-You write a Python program in a text editor, for example notepad or similar. On the Raspberry Pi you can use the Thonny package that is installed by default.
+This primer will use the MariaDB database, see https://www.mariadb.org
 
-### Loop and print
-Her is an example on a Python program:
+When MariaDB is installed, it can be started with
 ```
-m = 0 # Assign the value 0 to the variable max
- for i in range (5): # Loop through every integer in number series 0 to 5
-    if (i >m):       # Check if i, the loop index is largest so far
-        m = i        # Store the largest value
-        print ('Record :', m)  # Print max number
-print ('Finished')
-```	
-A couple of points worth noting:
-* A line ending with : means that a new section will follow
-* A line in a new section is indented with a tab to the rigth
-* When a line without the indent tab, the section is finished
-* The hash, # means everything to the right is a comment for the benefit of the reader. It does not affect the program itself
-* There is a difference between = and ==. a = 1 means the value a is assigned the value 1. a == 1 will check if a equals 1
+sudo mariadb
+```
+### Create a database
 
-Save the program above as a file test1.py and run it with the command
+To run this primer, we need to create a database:
 ```
-python3 test1.py
-```
-### Variables
+CREATE DATABASE IF NOT EXISTS ornithology;
+connect ornithology;
 
-A variable is used throughout the program to present a value of some type. The value can be a string:
-```
-s = 'What do you get if you devide the circumference with the diameter'
-```
-An integer is declared and defined like this:
-```
-i = 12
-```
-While a real number could be like this
-```
-r = 3.1415
-```
-Then we can do arithemtics
-```
-res = i * r
-```
-Or you could print it to the user like this:
-```
-print (s, ', Answer: ', r)
-```
-### Array and lists
+Now you have created the database and connected to it.
 
-A set of values can be collected in a list or array:
-```
-birds = ['Sparrow', 'Seagull', 'Eagle']
-```
-Then you can print the bird at a defined location in the list, for example 1:
-```
-print (birds[1])
-```
-Of course you can also print all the content of the list:
-```
-for bird in birds:
-  print(bird)
-```
-This loop pics out one element at the time from the list birds. The element is assigned to the value bird, singular of the plural birds.
+### Create user
 
-## Procedures and functions
+Then we need a user:
+```
+CREATE USER 'twitcher'@'localhost' IDENTIFIED BY 'birdwatcher';
+GRANT ALL PRIVILEGES ON ornithology.* TO 'twitcher'@'localhost' WITH GRANT OPTION;
+FLUSH PRIVILEGES;
+```
+So we have a user twitcher with password birdwatcher to the database ornithology.
 
-A procedure is a set of code lines that perform a given task. If the procedure returns a value, it is called a function. Here is an example of a function:
+Exit from the database root account and proceed with the twitcher account just created. Type Ctre-D to exit. From terminal, the user can connect to the database with
 ```
-def printNow():
-  from datetime import date
-  today = str(date.today())
-  print(today)
- 
-printNow()
+mariadb -u twitcher -p ornithology
 ```
-When Python executes, it will read the procedure but not do anything. As it gets to the command below the procedure, printNow() it executes this and then go on to execute the content of the procedure.
+You will be asked for a password and then you are in.
 
-If you have troubles to run this you need to visit the paragraph on Modules installation.
+### Create tables
 
-You can now continue with passing a parameter to the function:
+Here are a few scripts for creating some tables. Copy them and paste into your mariadb environment.
 ```
-def printNow(me):
-  from datetime import date
-  today = str(date.today())
-  print('Dear ', me, ', todays date is ', today)
+CREATE TABLE families (
+  family VARCHAR(20),
+  fam_latin VARCHAR(25),
+  PRIMARY KEY (family)
+);
+```
+When done and no errors, you can see how the table definition is in the database by
+```
+desc families;
+```
+This table has two coloumns and one primary key. The primary key is unique and used to access the data in this table. It will be demonstrated later.
+```
+CREATE TABLE birds (
+  bird_id INT AUTO_INCREMENT,
+  bird VARCHAR(20),
+  family VARCHAR(20),
+  bird_latin VARCHAR(25),
+  expectedlifespan REAL(4,1),
+  PRIMARY KEY (bird_id),
+  FOREIGN KEY (family) REFERENCES families(family)
+);
+```
+This table also have a foreign key. If you try to add a row where there is no matching foreign key, that is no family recorded, the insert will fail.
+```
+CREATE TABLE observer (
+  id INT AUTO_INCREMENT,
+  name VARCHAR(50),
+  address VARCHAR(120),
+  country ENUM('NO', 'UK', 'DK', 'SE', 'NL'),
+  email VARCHAR(80),
+  sms VARCHAR(12),
+  PRIMARY KEY (id)
+);
+```
+The enum type is a list of legal values.
+```
+CREATE TABLE observations (
+  obs INT,
+  bird INT,
+  date DATETIME,
+  location VARCHAR(60),
+  comments VARCHAR(500),
+  PRIMARY KEY (obs, bird, date),
+  FOREIGN KEY (obs) REFERENCES observer(id),
+  FOREIGN KEY (bird) REFERENCES birds(bird_id)
+);
+```
+In this case we have multiple foreign keys. All must be satisfied for the insert to succeed.
 
-printNow('Alfrondso')
-```
-To make a function, we can return the date from the function like this:
-```
-def printNow(me):
-  from datetime import date
-  today = str(date.today())
-  return 'Dear ' + me + ', todays date is ' + today)
-  
-td = printNow('Alfrondso')
-print (td)
-```
-## Classes
+It is a bit unpopular among developers to have foreign keys. Things takes more time then because the data must be correct and have the integrity. Still, the benefit is great when the data is correct, agree?
 
-Python is an object oriented programming language. An object is a package with variables, functions and procedures that is only available through the object.
+### Adding data
 
-An object can inherit another object. Then it extends its set of variables, functions and procedures. If you have an object income say and inherit another object tax. Then you can use the income object to present both your total income and your tax and then calculate your available means.
+#### Families
+We can start by adding data to the table Families. Start up Mariadb and run the lines here, one by one to see what is happening.
+```
+insert into families (family, fam_latin) values ('Seagulls', 'Laridae');
+```
+This SQL command instruct to insert some values into the table families. It will populate the coloumns family and fam_latin with the values provided.
 
-The object is programmed in a class. an example of such a class is shown below.
+Here are a couple more:
 ```
-class myClass:    
-  def __init__(self):     
-    self.name = "Alfrondso"
-    self.age = 33	
-  def getMyAge(self):
-    return self.age	
-  def printMyName(self, greeting):
-    print (greeting, self.name)	
-# Test the class
-me = myClass()
-me.printMyName('Hi! ')
-print('Old man, you know you are ', me.getMyAge())
+insert into families (family, fam_latin) values ('Sparrows', 'Passeridae');
+insert into families (family, fam_latin) values ('Eagles', 'Accipitridae');
 ```
-The line starting with def __init ... is the constructor. This code will be executed automatically when the class is initiated on your system.
+To see what you have inserted, run the sql command:
+```
+select * from families;
+```
+You are reading all coloumns from the table families. You could also decide which coloumns to read::
+```
+select family, fam_latin from families;
+```
+Let us try to insert another one
+```
+insert into families (family, fam_latin) values ('Eagles', 'Cool birds');
+```
+This failed because you tried to insert two rows with the same Primary Key field: Eagles. The database ensures that all primary keys are unique.
 
-You can now make a class that inherits myClass and see what we can do. First store the class above in a file myclass.py. Then we make a new class in a separate file, newclass.py. 
+#### Birds
+Let us insert some data into another table:
 ```
-from myclass import myClass
-class newClass(myClass):
-  def __init__(self):
-  super().__init__()    
-  def setMyAge(self, yrs):
-    self.age = yrs	
-  def birthyear (self):
-    year = datetime.date.today().year
-    return (year - self.age)	 
-me = newClass()
-me.setMyAge(12)
-print ('I was born in ', me.birthyear())
+insert into birds (bird, family, bird_latin, expectedlifespan) values ('Herring gull', 'Seagulls', 'Laridae argentatus', 20.0 );
 ```
-Here the line _super().__init__()_ executes the constructor of the inherited class. This is performed in the constructor of this class.
+Now we can try to insert another funny bird into the table
+```
+insert into birds (bird, family, bird_latin, expectedlifespan) values ('Pileated woodpecker', 'Woodpeckers', 'Dryocopus pileatus', 12.9 );
+```
+As you noticed, this failed. The failure is not because it was an American bird, we love American birds. It was just not recorded in the family table. This is how Foreign keys work. You can implement some business rules in the database with foreign keys. There are also other mechanisms for managing data integrity. Those are however out of the scope for this primer.
 
-## Parameter from command
+Let us make some more legal birds:
+```
+insert into birds (bird, family, bird_latin, expectedlifespan) values ('Great Black Gull', 'Seagulls', 'Larus marinus ', 18.0 );
+insert into birds (bird, family, bird_latin, expectedlifespan) values ('Iceland Gull', 'Seagulls', 'Larus glaucoides ', 8.5 );
+insert into birds (bird, family, bird_latin, expectedlifespan) values ('House sparrow', 'Sparrows', 'Passer domesticus', 4 );
+insert into birds (bird, family, bird_latin, expectedlifespan) values ('Tree sparrow', 'Sparrows', 'Passer montanus', 4.5 );
+insert into birds (bird, family, bird_latin, expectedlifespan) values ('Great sparrow', 'Sparrows', 'Passer motitensis', 6.0 );
+insert into birds (bird, family, bird_latin, expectedlifespan) values ('Osprey', 'Eagles', 'Pandion haliaetus ', 15.0 );
+insert into birds (bird, family, bird_latin, expectedlifespan) values ('Golden Eagle', 'Eagles', 'Aquila chrysaetos ', 25.0 );
+insert into birds (bird, family, bird_latin, expectedlifespan) values ('White tailed eagle', 'Eagles', 'Haliaeetus albicilla ', 22.5 );
+```
+#### Observer
+Let us make a couple of observers:
+```
+insert into observer (name, address, country, email, sms) values ('Alfrondso','Skraugaskåret 5, Bergen', 'NO', 'alfrondso@photomaster.con', '892243' );
+ insert into observer (name, address, country, email, sms) values ('Betatrice','Skraugaskåret 6, Bergen', 'NO', 'beatrice@mysweetlife.con', '895537' );
+ insert into observer (name, address, country, email, sms) values ('Ron','Hogwarth', 'UK', 'ron@justmagic.con', 'rat only' );
+```
+#### Observations
 
-You may want to add parameters with your Python command. An example could be
+And finally some observations:
 ```
-python3 makestr.py Put me together
+insert into observations (obs, bird, date, location, comments) values (1, 5, '2024-03-12', 'Askøy', 'Lovely bird, by the lake washing, grooming and drinking');
 ```
-To be able to do something with the paramters:
+We could also do another one where the date is right now:
+```
+insert into observations (obs, bird, date, location, comments) values (1, 16, now(), 'Lofoten', 'First bird of the morning');
+```
+Note, the last observation now() is a timestamp of just now.
 
-Put<br>
-me<br>
-together<br>
+And a few others:
+```
+insert into observations (obs, bird, date, location, comments) values (1, 16, '2021-10-21', 'Regestranden', 'Two juveniles, males');
+insert into observations (obs, bird, date, location, comments) values (1, 17, '2023-01-01', 'Lysebton', 'Wow, such a start of the new year');
+insert into observations (obs, bird, date, location, comments) values (1, 5, '2023-07-15', 'Lutsivatnet', 'Busy chap, got a trout!');
+insert into observations (obs, bird, date, location, comments) values (2, 8, '2024-03-23', 'City center', 'Graceful flying bird');
+```
+Well, it is a bit cumbersome to remember the id codes from observer and birds. This trick shows how to make easier SQL injections by looking up other tables:
+```
+insert into observations (date, location, comments, obs, bird )
+values ('2024-03-23', 'City center', 'Graceful flying bird',
+   (select id from observer where name = 'Alfrondso'),
+   (select bird_id from birds where bird = 'Iceland Gull'));
+```
+### Searching data
 
-You need to bring them into the program. One way of doing this is shown below:
-```
-if __name__ == "__main__":  # This is usually at the bottom of the script.
-  if len(sys.argv) > 1:     # Check if there are any parameters
-      mystr = ''
-      for n in range (1, len(sys.argv)) # Get each parameter in turn
-         mystr = mystr + sys.argv[n]    # and concatinate them
-      print (mystr)                     # When done, print the string
-```
-## Installing modules
+With four tables we can perform some searches.
 
-There are a vast amount of modules that can be plugged into a Python script. They are imported to the python script you have by the line
+#### Find all the the dates an observer has spotted a bird
+
+We will join the two tables observations and observer and print all the lines in the combined set where obs from observations equals id from observer. The script is:
 ```
-import openpyxl
+select observations.date, observer.name as 'Bird watcher'
+from observer, observations
+where observations.obs = observer.id;
 ```
-This will include the module openpyxl that enables you to read and write Excel files. First time you run this code on a new system, the module is lacking on the computer and it must be fetched from the internet. This is done with a command in the terminal window:
+The select clause defines the coloumns to list. Note you can rename the TABLE.COLOUMN format presented on the output to a name you determine yourself with TABLE.COLOUMN  as NEWNAME
+
+The from clause lists the tables
+
+The where clause define the conditions for the union between the tables
+
+#### List the observations from oldest to newest
 ```
-pip3 install openpyxl
+select observations.date, observer.name as 'Bird watcher'
+from observer, observations
+where observations.obs = observer.id
+order by date ASC;
 ```
-You need to do this once only for each module you need.
+To reverse the order you use order by DESC
+
+#### List the age of the observations
+
+We can put in some calculations like this script where we present the age in months of each observation.
+```
+select PERIOD_DIFF(EXTRACT(YEAR_MONTH FROM NOW()), EXTRACT(YEAR_MONTH FROM observations.date)) as Age,
+observer.name as 'Bird watcher'
+from observer, observations
+where observations.obs = observer.id;
+```
+We are using functions within mariadb to help here. See the link at the bottom for more info.
+
+#### Find all observer who has made at least one observation
+
+You can make a small modification to the script above to see all the observers who has actually made an observation by the group by statement shown below
+```
+select observations.date, observer.name as 'Bird watcher'  from observer, observations  where observations.obs = observer.id group by observer.name;
+```
+#### Find how many observations each observer has made
+
+For this task, one needs to join the tables, count the rows and group by the observer names like this:
+```
+SELECT observer.name, COUNT(*) AS Observations
+FROM observations
+JOIN observer ON observations.obs = observer.id
+GROUP BY observer.name;
+```
+## Deleting data
+
+Deletion is an easy job. The SQL command is delete. To get rid of Ron who has not made any observation we can achieve this by:
+```
+delete from observer where name = 'Ron';
+```
+## Adding coloumns
+
+You can add a new coloumn if needed. You have to have an account permitting this. If you have a user login on somebody else's server, that may be lacking.
+
+Here is how to do it for those with the force:
+```
+alter table birds add species_status varchar(10);
+```
+Then check with
+```
+desc birds;
+```
+Now you can set a default value for all:
+```
+update birds set species_status = 'Not critical';
+```
+and see the values by
+```
+select * from birds;
+```
+== Removing coloumns ==
+
+Removing the coloumn is simply
+
+ alter table birds drop column species_status;
+
+Then you can check the result by:
+
+ select * from birds;
+
+## Removing a database
+
+This is scaringly simple:
+```
+drop database ornithology
+```
+This is the reason you should have one account to read and write into the database and another for manipulating the structure or database schema. You really do not want to delete a whole database. It cannot be un-done!
 
 ## Learning more
 
-This is a large topic handled rather briefly here. You should be able to navigate in the code in the scripts provided. If you wish to learn more, there is an excellent free course at: '''https://www.w3schools.com/python/default.asp'''
+This is a large topic handled rather briefly here. You should be able to navigate in the code in the scripts provided. If you wish to learn more, there is an excellent free course at: '''https://www.w3schools.com/sql/default.asp'''
 
 ## Back
 
