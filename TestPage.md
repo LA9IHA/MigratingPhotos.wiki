@@ -39,21 +39,21 @@ Then move the installation file to where the application should live :
 sudo mv piwigo.zip /var/www/html
 ```
 Then go to the directory and unpack it:
-
- cd /var/www/html
- sudo unzip piwigo.zip
-
+```
+cd /var/www/html
+sudo unzip piwigo.zip
+```
 Move the code to an album directory:
-
- sudo mv piwigo album
-
+```
+sudo mv piwigo album
+```
 Now, you have to hand over the ownership of the files to the web server:
-
- sudo chown -R www-data:www-data ./*
-
+```
+sudo chown -R www-data:www-data ./*
+```
 Now you should be up and running.
 
-=== Setup Piwigo System ===
+### Setup Piwigo System
 
 Now is the time to set up the Piwigo package you have installed. Start by opening a browser on your computer and go to http://album.local/album/
 
@@ -63,31 +63,31 @@ In this form you define the database login credentials we defined under Database
 
 [[File:piwigocomplete.jpg|frame|center|Piwigo is now installed]]
 
-== Workaround for bugs ==
+## Workaround for bugs
 
 I am sorry to say that Piwigo also have their fair share of bugs. Here follows a list of known ones and their workaround.
 
-=== 14.4.0 Synchronize error ===
+### 14.4.0 Synchronize error
 
 You get an error after synchronize a lot of files. To avoid this, follow this procedure:
 
 * Log into your server using ssh and fetch the fix file:
-
- wget https://raw.githubusercontent.com/Piwigo/Piwigo/14.x/include/functions_metadata.inc.php
-
+```
+wget https://raw.githubusercontent.com/Piwigo/Piwigo/14.x/include/functions_metadata.inc.php
+```
 * When file is downloaded, move it to the corrext location:
- sudo mv functions_metadata.inc.php /var/www/html/album/include/
-
+```
+sudo mv functions_metadata.inc.php /var/www/html/album/include/
+```
 * And give the right ownership
-
- sudo chown www-data:www-data /var/www/html/album/include/functions_metadata.inc.php
-
-'''Note!''' In this example we assume your album program is located in /var/www/html/album/ If this is n ot correct, you have to use your path instead in the lines above.
-
+```
+sudo chown www-data:www-data /var/www/html/album/include/functions_metadata.inc.php
+```
+**Note!** In this example we assume your album program is located in /var/www/html/album/ If this is n ot correct, you have to use your path instead in the lines above.
 
 When all done and successful, you are now ready to proceed to '''[[migration:|Migration from other albums]]'''
 
-== Remaining notes ==
+## Remaining notes
 
 [[Modules|Modules]]
 
@@ -110,12 +110,12 @@ Plugin mods:
   rotateImage:
 
 I fil /var/www/html/album/plugins/rotateImage/rotate_image.tpl
-
-  {foreach from=$angles item=angle}
-        <!-- option value="{$angle.value}" {if $saved_angle eq $angle.value}selected="selected"{/if}>{$angle.name}</option -->
-        <option value="{$angle.value}">{$angle.name}</option>
-
-== Back ==
+```
+{foreach from=$angles item=angle}
+      <!-- option value="{$angle.value}" {if $saved_angle eq $angle.value}selected="selected"{/if}>{$angle.name}</option -->
+      <option value="{$angle.value}">{$angle.name}</option>
+```
+## Back
 
 [[Main_Page|Main Page]]
 
