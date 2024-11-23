@@ -28,7 +28,7 @@ There are several elements to the plan you need to consider:
 
 When you understand what you want and how to get it, it is then a job.
 
-Also, do not expect to do the migration in one swoosh and done. You have to test the scripts, very likely adapt them to your need and re-run. If you have a suitable server you can re-do it multiple times, test and see how it looks like before the final migration. If you have not got anything to do a test run on, I have benefited from a [[RPi|Raspberry Pi]]. I have a model 5 but a 4 or perhaps even a 3 should do. Put on an external USB disk if you need to play with lots of data. I usually set up a new Raspberry Pi in 15 - 20 minutes. Use the [[Master Checklist|Checklists]], they also have sub-checklists if you need to redo the exercise.
+Also, do not expect to do the migration in one swoosh and done. You have to test the scripts, very likely adapt them to your need and re-run. If you have a suitable server you can re-do it multiple times, test and see how it looks like before the final migration. If you have not got anything to do a test run on, I have benefited from a [Raspberry Pi](../wiki/RPi). I have a model 5 but a 4 or perhaps even a 3 should do. Put on an external USB disk if you need to play with lots of data. I usually set up a new Raspberry Pi in 15 - 20 minutes. Use the [Master Checklist](../wiki/MasterChecklist), they also have sub-checklists if you need to redo the exercise.
 
 When you are prepared and have performed all the tests, then run your migration. Depending on your setup and volume, it could be done in less then an hour or perhaps for large chunks of data across the internet, it could be a whole weekend where your input may be 30 minutes so it is plenty of time to go out and play.
 
