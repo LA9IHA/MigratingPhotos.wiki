@@ -57,11 +57,11 @@ Now you should be up and running.
 
 Now is the time to set up the Piwigo package you have installed. Start by opening a browser on your computer and go to http://album.local/album/
 
-[[File:Piwigoinit.jpg|frame|center|Startupscreen of Piwigo. Set database, user and admin]]
+<img src="../blob/main/wikipics/Piwigoinit.jpg?raw=true" alt="Startupscreen of Piwigo. Set database, user and admin="400px">
 
 In this form you define the database login credentials we defined under Database setup. We also set up an admin account. Please do not make it too easy for hackers. Names like root or admin is a bad idea. Another thing, use localhost as hostnname.
 
-[[File:piwigocomplete.jpg|frame|center|Piwigo is now installed]]
+<img src="../blob/main/wikipics/Piwigocomplete.jpg?raw=true" alt="Piwigo is now installed="400px">
 
 ## Workaround for bugs
 
@@ -83,18 +83,18 @@ sudo mv functions_metadata.inc.php /var/www/html/album/include/
 ```
 sudo chown www-data:www-data /var/www/html/album/include/functions_metadata.inc.php
 ```
-**Note!** In this example we assume your album program is located in /var/www/html/album/ If this is n ot correct, you have to use your path instead in the lines above.
+**Note!** In this example we assume your album program is located in /var/www/html/album/ If this is not correct, you have to use your path instead in the lines above.
 
-When all done and successful, you are now ready to proceed to '''[[migration:|Migration from other albums]]'''
+When all done and successful, you are now ready to proceed to **[Migrating from other albums](../wiki/MigratingFromOtherAlbums)**
 
 ## Remaining notes
 
-[[Modules|Modules]]
+[Modules](../wiki/Modules)
 
 Congratulations, you have now installed your Piwigo. There are now two routes forward:
 
 # Start adding photos
-# [[migration:|Migrate photos from other albums]]
+[Migrating from other albums](../wiki/MigratingFromOtherAlbums)
 
 Album p<C3><A5> https://piwigo.org/guides/install/manual
 Plugins:
@@ -104,10 +104,8 @@ Plugins:
 - Rotate Image
 - VideoJS
 
-
-
 Plugin mods:
-  rotateImage:
+- rotateImage:
 
 I fil /var/www/html/album/plugins/rotateImage/rotate_image.tpl
 ```
@@ -115,11 +113,7 @@ I fil /var/www/html/album/plugins/rotateImage/rotate_image.tpl
       <!-- option value="{$angle.value}" {if $saved_angle eq $angle.value}selected="selected"{/if}>{$angle.name}</option -->
       <option value="{$angle.value}">{$angle.name}</option>
 ```
-## Back
-
-[[Main_Page|Main Page]]
-
 
 ## Back
 
-[Hardware options](../wiki/Hardwareoptions)
+[Hardware options](../wiki/)
