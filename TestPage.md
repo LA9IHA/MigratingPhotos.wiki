@@ -1,70 +1,195 @@
-# Migrating from Other Albums
+# Python Primer
 
 | <a href= "../wiki/ComputerInstallation"><img src="../blob/main/wikipics/Computerbw.svg?raw=true" alt="Computer installation" width="50%"></a> | <a href= "../wiki/PiwigoSetup"><img src="../blob/main/wikipics/Setupbw.svg?raw=true" alt="Setting up Piwigo" width="50%"></a> |<a href="../wiki/MigratingFromOtherAlbums"><img src="../blob/main/wikipics/Migratec.svg?raw=true" alt="Migrating from other albums" width="50%"></a> | <a href= "../wiki/Maintenance"><img src="../blob/main/wikipics/Maintainbw.svg?raw=true" alt="Maintaining albums and photos" width="50%"></a> | 
 |-----|-----|-----|-----|
 | [Computer Installation](../wiki/ComputerInstallation) | [Setting up Piwigo](../wiki/PiwigoSetup) | [Migrating from other albums](../wiki/MigratingFromOtherAlbums) | [Maintaining albums and photos](../wiki/Maintenance) |
 
-## Purpose
+## Python on the Piwigo Server
 
-For the reader who has an existing album on disk, in another application, web app or similar, the pictures must be moved from where they are to Piwigo. When at some future point in time you may wish to extract pictures from Piwigo to another storage for a number of reasons, another migration is called for.
+If have followed the installation instructions for Linux or Raspberry Pi, you have Python version 3 installed.
 
-Migration is about moving all data from an existing album to Piwigo. You may have supporting data like comments, names etc you wish to maintain. Moving those along with the images can be a significant job.
+Python is a modern programming language with a large user pool and therefore lots of modules and add ons.
 
-This section describes how such migrations might be carried out.
+You can download Python from https://www.python.org Before you jump over there, you should check on your computer if you allready have it. Start the command window or terminal and type
+```
+python3 --version
+```
+That will give you a response on which Python version you have installed. Latest version at the time of writing is 3.12.4 but new versions are released regularly.
 
-## Migration Plan
+You write a Python program in a text editor, for example notepad or similar. On the Raspberry Pi you can use the Thonny package that is installed by default.
 
-This is the phase where lots of times may be spent. The scope of your migration is as large or as small as you like. The inconvenient truth is that after you have migrated and started adding new photos to your new album, there is no going back. You just cannot do a second migration without loosing new items added after your migration. You may try to recall what was added but it gets in-manageable as time goes on, and if there is more than one person adding photos, the grace period - if it ever existed is very short. Maybe, if you are lucky, you may be able to add some forgotten data. Don't hope for anything more.
+### Loop and print
+Her is an example on a Python program:
+```
+m = 0 # Assign the value 0 to the variable max
+ for i in range (5): # Loop through every integer in number series 0 to 5
+    if (i >m):       # Check if i, the loop index is largest so far
+        m = i        # Store the largest value
+        print ('Record :', m)  # Print max number
+print ('Finished')
+```	
+A couple of points worth noting:
+* A line ending with : means that a new section will follow
+* A line in a new section is indented with a tab to the rigth
+* When a line without the indent tab, the section is finished
+* The hash, # means everything to the right is a comment for the benefit of the reader. It does not affect the program itself
+* There is a difference between = and ==. a = 1 means the value a is assigned the value 1. a == 1 will check if a equals 1
 
-So, you need a plan.
+Save the program above as a file test1.py and run it with the command
+```
+python3 test1.py
+```
+### Variables
 
-There are several elements to the plan you need to consider:
+A variable is used throughout the program to present a value of some type. The value can be a string:
+```
+s = 'What do you get if you devide the circumference with the diameter'
+```
+An integer is declared and defined like this:
+```
+i = 12
+```
+While a real number could be like this
+```
+r = 3.1415
+```
+Then we can do arithemtics
+```
+res = i * r
+```
+Or you could print it to the user like this:
+```
+print (s, ', Answer: ', r)
+```
+### Array and lists
 
-* Are there any hard time constraint? Is your current provider cutting you off, has your old system broken, are there new circumstances or is the time window non-critical
-* What do you want to migrate, everything, are there metadata you no longer need, are there sub-albums you can axe
-* Is the structure of your current solution known to you and accessible or do you need to do some reverse engineering or purchase a backup or download package
-* Do you have the technical knowledge now to solve all this or do you need help
-* What do you need to change in the scripts and structure provided in this Wiki
+A set of values can be collected in a list or array:
+```
+birds = ['Sparrow', 'Seagull', 'Eagle']
+```
+Then you can print the bird at a defined location in the list, for example 1:
+```
+print (birds[1])
+```
+Of course you can also print all the content of the list:
+```
+for bird in birds:
+  print(bird)
+```
+This loop pics out one element at the time from the list birds. The element is assigned to the value bird, singular of the plural birds.
 
-When you understand what you want and how to get it, it is then a job.
+## Procedures and functions
 
-Also, do not expect to do the migration in one swoosh and done. You have to test the scripts, very likely adapt them to your need and re-run. If you have a suitable server you can re-do it multiple times, test and see how it looks like before the final migration. If you have not got anything to do a test run on, I have benefited from a [Raspberry Pi](../wiki/RPi). I have a model 5 but a 4 or perhaps even a 3 should do. Put on an external USB disk if you need to play with lots of data. I usually set up a new Raspberry Pi in 15 - 20 minutes. Use the [Master Checklist](../wiki/MasterChecklist), they also have sub-checklists if you need to redo the exercise.
+A procedure is a set of code lines that perform a given task. If the procedure returns a value, it is called a function. Here is an example of a function:
+```
+def printNow():
+  from datetime import date
+  today = str(date.today())
+  print(today)
+ 
+printNow()
+```
+When Python executes, it will read the procedure but not do anything. As it gets to the command below the procedure, printNow() it executes this and then go on to execute the content of the procedure.
 
-When you are prepared and have performed all the tests, then run your migration. Depending on your setup and volume, it could be done in less then an hour or perhaps for large chunks of data across the internet, it could be a whole weekend where your input may be 30 minutes so it is plenty of time to go out and play.
+If you have troubles to run this you need to visit the paragraph on Modules installation.
 
-## Migration Workflow
+You can now continue with passing a parameter to the function:
+```
+def printNow(me):
+  from datetime import date
+  today = str(date.today())
+  print('Dear ', me, ', todays date is ', today)
 
-Each task may be implemented by functions in the source system or Piwigo or there could be Python or SQL scripts to be executed. This will be explained in the pages describing each workflow item below the illustration under. The exact scripts are of course determined by your source system. You should therefore expect to adjust your system and tweak it a bit. Therefore you may run this process multiple times before you are totally happy.
+printNow('Alfrondso')
+```
+To make a function, we can return the date from the function like this:
+```
+def printNow(me):
+  from datetime import date
+  today = str(date.today())
+  return 'Dear ' + me + ', todays date is ' + today)
+  
+td = printNow('Alfrondso')
+print (td)
+```
+## Classes
 
-<img src="../blob/main/wikipics/MigrationPhases.png?raw=true" alt="Workflow items and tasks in the migration phase" width="400px">
+Python is an object oriented programming language. An object is a package with variables, functions and procedures that is only available through the object.
 
-First, get the Python scripts you need to perform migration tasks. Se chapter below.
+An object can inherit another object. Then it extends its set of variables, functions and procedures. If you have an object income say and inherit another object tax. Then you can use the income object to present both your total income and your tax and then calculate your available means.
 
-Now, you should proceed through the workflow items in sequence:
+The object is programmed in a class. an example of such a class is shown below.
+```
+class myClass:    
+  def __init__(self):     
+    self.name = "Alfrondso"
+    self.age = 33	
+  def getMyAge(self):
+    return self.age	
+  def printMyName(self, greeting):
+    print (greeting, self.name)	
+# Test the class
+me = myClass()
+me.printMyName('Hi! ')
+print('Old man, you know you are ', me.getMyAge())
+```
+The line starting with def __init ... is the constructor. This code will be executed automatically when the class is initiated on your system.
 
-* [Export photos and albums at source](../wiki/ExportAtSource)
-* [Import photos and albums](../wiki/ImportPhotosAlbums)
-* [Populate metadata](../wiki/PopulateMetadata)
-* [Go Live](../wiki/GoLive)
+You can now make a class that inherits myClass and see what we can do. First store the class above in a file myclass.py. Then we make a new class in a separate file, newclass.py. 
 
-## Migrating Photos Package
+ from myclass import myClass
+ class newClass(myClass):
+   def __init__(self):
+   super().__init__()    
+   def setMyAge(self, yrs):
+     self.age = yrs	
+   def birthyear (self):
+     year = datetime.date.today().year
+     return (year - self.age)	 
+ me = newClass()
+ me.setMyAge(12)
+ print ('I was born in ', me.birthyear())
 
-I have prepared a number of scripts for you. Some Python and some SQL for the database. They are available for download at _https://github.com/LA9IHA/MigratingPhotos/tree/main_
 
-The migration files should be downloaded to your computer, not the server as we are about to extract your source data.
+Here the line super().__init__() executes the constructor of the inherited class. This is performed in the constructor of this class.
 
-The easiest way of getting them is to press the green code button and download the zip file as shown below.
+== Parameter from command ==
 
-<img src="../blob/main/wikipics/ithubdownload.jpg?raw=true" alt="Downloading the Python scripts for migration" width="600px">
+You may want to add parameters with your Python command. An example could be
 
-When opening the zip file you are provided three directories, one for the HighStage album and another one for an old Gallery album. In addition there is one that is intended for your Piwigo server. You may want to explore both Highstage and Gallery directories. Feel free to study the Python scripts. If they are illegible, get a bit up to speed on [Python Primer](../wiki/PythonPrimer).
+ python3 makestr.py Put me together
 
-There are so many source systems, I simply cannot cover them all. I encourage you to find the example fitting best to your need. You may have to steal a bit from both. Then, I hope you will help to share them here and we will make another migration page for your source to the benefit of future readers.
+To be able to do something with the paramters:
 
-I recommend you to select the most suitable migration directory, whether that is Gallery or Highstage. Your chosen directory should be renamed **transfer**. Then you can delete the other two directories for tidiness.
+# Put
+# me
+# together
 
-When done, we will proceed with collecting the source files and their meta data. This is a bit of a job and require some work under the hood. Do not feel intimidated but lets bravely forward to **[Export photos and albums at source](../wiki/ExportAtSource)**
+You need to bring them into the program. One way of doing this is shown below:
 
-## Back
+ if __name__ == "__main__":  # This is usually at the bottom of the script.
+   if len(sys.argv) > 1:     # Check if there are any parameters
+       mystr = ''
+       for n in range (1, len(sys.argv)) # Get each parameter in turn
+          mystr = mystr + sys.argv[n]    # and concatinate them
+       print (mystr)                     # When done, print the string
 
-[Home](../wiki/)
+== Installing modules ==
+
+There are a vast amount of modules that can be plugged into a Python script. They are imported to the python script you have by the line
+
+ import openpyxl
+
+This will include the module openpyxl that enables you to read and write Excel files. First time you run this code on a new system, the module is lacking on the computer and it must be fetched from the internet. This is done with a command in the terminal window:
+
+ pip3 install openpyxl
+
+You need to do this once only for each module you need.
+
+== Learning more ==
+
+This is a large topic handled rather briefly here. You should be able to navigate in the code in the scripts provided. If you wish to learn more, there is an excellent free course at: '''https://www.w3schools.com/python/default.asp'''
+
+== Back ==
+
+'''[[Main_Page|Main Page]]'''
