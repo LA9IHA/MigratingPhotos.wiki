@@ -4,15 +4,6 @@
 |-----|-----|-----|-----|
 | [Computer Installation](../wiki/ComputerInstallation) | [Setting up Piwigo](../wiki/PiwigoSetup) | [Migrating from other albums](../wiki/MigratingFromOtherAlbums) | [Maintaining albums and photos](../wiki/Maintenance) |
 
-| Item | Description | Status |
-|---|---|---|
-| [Server install checklist](../wiki/ServerInstallChecklist) | Server install checklist | |
-| [Application installation Checklist](../wiki/ApplicationInstallChecklist) | Application installation Checklist |  |
-| [Piwigo install checklist](../wiki/PiwigoInstallChecklist) |  |  |
-| [Migration checklist](../wiki/MigrationChecklist) | Migration checklist |  |
-| [Metadata transfer checklist](../wiki/MetadataTransferChecklist) | Metadata Transfer Checklist |  |
-| [Go-live checklist](../wiki/GoliveChecklist) | Prepare and hand over the system for users |  |
-| [Example](../wiki/) | Example |  |
 
 ## Back
 
