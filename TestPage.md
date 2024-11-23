@@ -260,16 +260,16 @@ and see the values by
 ```
 select * from birds;
 ```
-== Removing coloumns ==
+## Removing coloumns
 
 Removing the coloumn is simply
-
- alter table birds drop column species_status;
-
+```
+alter table birds drop column species_status;
+```
 Then you can check the result by:
-
- select * from birds;
-
+```
+select * from birds;
+```
 ## Removing a database
 
 This is scaringly simple:
