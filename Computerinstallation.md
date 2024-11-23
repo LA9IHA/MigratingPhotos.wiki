@@ -23,7 +23,7 @@ For a production grade installation, you should select your hardware with more c
 
 Don't worry about GHz on CPU and number of cores. 512MB RAM is plenty for family and small office installations. With a large user base you may need 4GB or perhaps more. Also, you need a suitable disk. If you are storing lots of Raw files and video, get the biggest you get. For jpg files you might settle for 1TB SSD disk.
 
-For more info on hardware, have a look at the page on '''[[Hardware options|Hardwareoptions]]'''.
+For more info on hardware, have a look at the page on [[Hardware options|Hardwareoptions]].
 
 ### Required Software Install
 
