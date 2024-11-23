@@ -160,9 +160,9 @@ python3 makestr.py Put me together
 ```
 To be able to do something with the paramters:
 
-# Put
-# me
-# together
+ Put
+ me
+ together
 
 You need to bring them into the program. One way of doing this is shown below:
 ```
@@ -189,6 +189,6 @@ You need to do this once only for each module you need.
 
 This is a large topic handled rather briefly here. You should be able to navigate in the code in the scripts provided. If you wish to learn more, there is an excellent free course at: '''https://www.w3schools.com/python/default.asp'''
 
-== Back ==
+## Back
 
 [Home](../wiki/)
