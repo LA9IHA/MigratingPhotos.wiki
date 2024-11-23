@@ -106,8 +106,9 @@ Plugins:
 - VideoJS
 
 Plugin mods:
-- rotateImage:
-
+```
+rotateImage:
+```
 I fil _/var/www/html/album/plugins/rotateImage/rotate_image.tpl_
 ```
 {foreach from=$angles item=angle}
