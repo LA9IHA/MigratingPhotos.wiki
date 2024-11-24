@@ -37,7 +37,7 @@ Your choice of operating system determines some of the software you need. Here a
 
 ## Next
 
-When your software is installed, continue to [Setting up Piwigo](../wiki/setup)
+When your software is installed, continue to [Setting up Piwigo](../wiki/PiwigoSetup)
 
 ## Back
 
