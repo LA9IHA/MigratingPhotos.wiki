@@ -24,7 +24,7 @@ Before we conclude this chapter we should have a look at which metadata we have 
 | Date3 | Not in use | | | 
 | EXIF | EXIF data | Ignore, Piwigo extract their own | | 
 | Initdate | Creation date in source system |  | | 
-| Parent Doc | Parent Album |  | [[categories|categories]] / id_uppercat | 
+| Parent Doc | Parent Album |  | [categories](../wiki/categories) / id_uppercat | 
 | FileName | Photo file name | Do nothing, already implemented in Piwigo | | 
 | Name | Photo reference without revision | Do nothing | | 
 
