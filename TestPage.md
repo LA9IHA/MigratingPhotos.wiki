@@ -27,9 +27,10 @@ In order to do this, you need access to your Gallery album server. If you do not
 
 We assume a couple of things:
 
-# You user name on the gallery server **operating system** (Linux) is afrondso
-# You have sftp and ssh on your computer.
-# Your gallery server has the url https://my.gallery.con
+* You user name on the gallery server **operating system** (Linux) is afrondso
+* You have sftp and ssh on your computer.
+* Your gallery server has the url https://my.gallery.con
+
 Usually such albums are on a Linux server and I will therefore solve this as a Linux problem:
 
 ### Locating the file structure
