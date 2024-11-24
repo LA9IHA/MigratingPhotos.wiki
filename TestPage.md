@@ -11,6 +11,7 @@ Before we conclude this chapter we should have a look at which metadata we have 
 ## Metadata, Photos
 
 | Title | Description | How to handle | Destination table and coloumn |
+| ---- | ---- | ---- | ---- |
 | Item | Photo reference from source system |  | |
  
 |-
