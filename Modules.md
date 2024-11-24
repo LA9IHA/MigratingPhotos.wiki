@@ -14,7 +14,7 @@ I have installed the modules:
 * AdminTools
 * url_uploader
 
-** Back
+## Back
 
 [Setting up Piwigo](../wiki/PiwigoSetup)
 
