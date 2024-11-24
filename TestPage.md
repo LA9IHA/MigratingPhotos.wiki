@@ -81,7 +81,6 @@ It is as shown below.
 
 You should click the Export button and name the Excel file References.xlsx and move it to transfer/source/ If you do this work from the Piwigo server, use the command:
 ```
-
 mv References.xlsx transfer/source/
 ```
 
