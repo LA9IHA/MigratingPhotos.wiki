@@ -28,7 +28,7 @@ Previous: **[Piwigo Install Checklist](../wiki/PiwigoInstallChecklist)**
 | metadataPic.py | Generate the injection SQL for photos | |
 
 
-Next: **[Go-live checklist](../wiki/MigrationChecklist)**
+Next: **[Go-live checklist](../wiki/GoliveChecklist)**
 
 ## Back
 
