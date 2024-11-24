@@ -13,3 +13,8 @@ I have installed the modules:
 * rotateImage
 * AdminTools
 * url_uploader
+
+** Back
+
+[Setting up Piwigo](../wiki/PiwigoSetup)
+
