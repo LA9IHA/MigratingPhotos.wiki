@@ -36,7 +36,7 @@ The metadata is placed in two spreadsheets, one for albums and one for photos.
 
 An example of such a spreadsheet is shown below
 
-Album Spreadsheet
+#### Album Spreadsheet
 
 | ID | Album | Parent album ID | Title | Access group | Created date | Created by | Album image | Seq |
 | --- | --- | --- | ---- | ---- | ---- | ---- | ---- | --- |
@@ -45,19 +45,18 @@ Album Spreadsheet
 
 The spreadsheet could contain more coloumns if you have more metadata you wish to migrate to Piwigo.
 
-Column descriptions:
+#### Column descriptions:
+* **ID**: Unique album id. For example a sequence number
+* **Album**: Directory name of this album
+* **Parent album ID** Id of parent album in hierarchy
+* **Title**: Album title or name
+* **Access group**: Describing access, e.g all, logged in or similar
+* **Created date**: Date album was created
+* **Created by**: User name or id of creator
+* **Album image**: 1 if the thumbnail for this album is also thumbnail for the parent album
+* **Seq**: The order in which the album is presented
 
-* '''ID''': Unique album id. For example a sequence number
-* '''Album''': Directory name of this album
-* '''Parent album ID''' Id of parent album in hierarchy
-* '''Title''': Album title or name
-* '''Access group''': Describing access, e.g all, logged in or similar
-* '''Created date''': Date album was created
-* '''Created by''': User name or id of creator
-* '''Album image''': 1 if the thumbnail for this album is also thumbnail for the parent album
-* '''Seq''': The order in which the album is presented
 
-{| class="wikitable"
 |+ PhotoSpreadsheet
 |-
 ! ID !! File name!! Parent album ID !! Title!! Access group!!Seq!! Created date !! Created by!!Album image
@@ -70,19 +69,17 @@ Column descriptions:
 |-
 |}
 
-Column descriptions:
+#### Column descriptions:
 
-* '''ID''': Unique album id. For example a sequence number
-* '''File name''': Directory name of this album
-* '''Parent album ID''' Id of parent album in hierarchy
-* '''Title''': Album title or name
-* '''Access group''': Describing access, e.g all, logged in or similar
-* '''Seq''': The order in which the photo is presented
-* '''Created date''': Date album was created
-* '''Created by''': User name or id of creator
-* '''Album image''': 1 if the thumbnail for this album is also thumbnail for the parent album
-
-
+* **ID**: Unique album id. For example a sequence number
+* **File name**: Directory name of this album
+* **Parent album ID** Id of parent album in hierarchy
+* **Title**: Album title or name
+* **Access group**: Describing access, e.g all, logged in or similar
+* **Seq**: The order in which the photo is presented
+* **Created date**: Date album was created
+* **Created by**: User name or id of creator
+* **Album image**: 1 if the thumbnail for this album is also thumbnail for the parent album
 
 ## Back
 
