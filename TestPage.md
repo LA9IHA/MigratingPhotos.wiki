@@ -1,46 +1,88 @@
-# Export at Source
+# Target Structure
 
 | <a href= "../wiki/ComputerInstallation"><img src="../blob/main/wikipics/Computerbw.svg?raw=true" alt="Computer installation" width="50%"></a> | <a href= "../wiki/PiwigoSetup"><img src="../blob/main/wikipics/Setupbw.svg?raw=true" alt="Setting up Piwigo" width="50%"></a> |<a href="../wiki/MigratingFromOtherAlbums"><img src="../blob/main/wikipics/Migratec.svg?raw=true" alt="Migrating from other albums" width="50%"></a> | <a href= "../wiki/Maintenance"><img src="../blob/main/wikipics/Maintainbw.svg?raw=true" alt="Maintaining albums and photos" width="50%"></a> | 
 |-----|-----|-----|-----|
 | [Computer Installation](../wiki/ComputerInstallation) | [Setting up Piwigo](../wiki/PiwigoSetup) | [Migrating from other albums](../wiki/MigratingFromOtherAlbums) | [Maintaining albums and photos](../wiki/Maintenance) |
 
-## Purpose
+We have to separate photos and metadata migration in two tasks.
 
-This page outlines how to create a directory of photos and films to it can be ingested by Piwigo.
+## Photo and video structure
 
-## About the Sources
+Photos should be placed in a traditional tree structure like this:
+```
+Family album
+  |
+  +-- 2023 -+-- Summer holiday
+  |         |
+  |         +-- Winter break
+  |         |
+  |         +-- Clara Confirmation
+  |        
+  +-- 2022 -+-- Charles first swim
+            |
+            +-- Visit from grandparents
+```
+The structure above are the directories and the photos are located in the directory where they belong.
 
-Your existing photo album can be of many sources. Typical examples are:
+If your source file repository has a different structure, you should write or steal some code to convert from what you have to a structure like this.
 
-* Mobile phone albums at the vendors site, like iPhone or Android albums. Use this app: https://www.piwigo.org/mobile-applications
-* Photos from an old application, either on your computer or on an old web based system. Read on at this page
+Piwigo will convert this structure to a hierarchy of albums and extract the metadata available from this.
 
-### What to collect from the sources
+## Metadata structure
 
-You want to gather all photos and videos. In addition, you will also move across metadata about the photos. That could be comments, descriptions, title, date created, date uploaded, who uploaded etc. There could also be other metadata that you do not consider worth taking forward. Examples could be number of views, votes etc.
+The metadata is placed in two spreadsheets, one for albums and one for photos.
 
-The photos themself also carries a lot of metadata. Name, time of upload to the server. JPG files contain many EXIF data fields embedded in the file. That includes aperture, exposure time, camera manufacture and model and since about 2010-ish, GPS locations may be included.
+### Spreadsheet
 
-All such embedded metadata will be automatically parsed by Piwigo so there is no need in transferring those.
+An example of such a spreadsheet is shown below
 
-Metadata provides context to your photos across the albums structures. You can look at photos taken within a period, or on particular locations or areas. Perhaps you want to find pictures of specific persons taken in a given year.
+Album Spreadsheet
 
-**[Read here about structures we will build](../wiki/TargetStructure)**
+| ID | Album | Parent album ID | Title | Access group | Created date | Created by | Album image | Seq |
+| 1 | Family photos | | The Giraldimo family | Loggedin | 12.3.2021 | Alfrondso | | 1 |
+| 2| 2024| 1| 2024| Loggedin| 3.1.2024|Pernille|1| 12 |
 
-## Example cases
+The spreadsheet could contain more coloumns if you have more metadata you wish to migrate to Piwigo.
 
-Sources for your albums may vary widely and therefore this is the most challenging part of the work as you may need to write Python scripts to collect all the information and the files itself in such a way as Piwigo require to ingest them. I will present two source cases here that you might use as an inspiration for your particular needs. Select the case below closest to your need.
+Column descriptions:
 
-If you are just browsing through and want to go straight to **[Import photos and albums](../wiki/ImportPhotosAndAlbums)** you may.
+* '''ID''': Unique album id. For example a sequence number
+* '''Album''': Directory name of this album
+* '''Parent album ID''' Id of parent album in hierarchy
+* '''Title''': Album title or name
+* '''Access group''': Describing access, e.g all, logged in or similar
+* '''Created date''': Date album was created
+* '''Created by''': User name or id of creator
+* '''Album image''': 1 if the thumbnail for this album is also thumbnail for the parent album
+* '''Seq''': The order in which the album is presented
 
-### Gallery 1.4
+{| class="wikitable"
+|+ PhotoSpreadsheet
+|-
+! ID !! File name!! Parent album ID !! Title!! Access group!!Seq!! Created date !! Created by!!Album image
+|-
+| 1 || 201123.jpg||3|| Charles dog - Bongo|| FAM||3||12.3.2021|| Alfrondso||
+|-
+| 2 || 201152.jpg||74|| || FAM||1||2.8.2023|| Alfrondso||
+|-
+| 3 || PIC2304.jpg||21||Football boys || All||12||13.9.2022|| Pernille||1
+|-
+|}
 
-The export process and programs for Gallery is laid out in the **[Gallery Export Page](../wiki/GalleryExport)**.
+Column descriptions:
 
-### Highstage Album
+* '''ID''': Unique album id. For example a sequence number
+* '''File name''': Directory name of this album
+* '''Parent album ID''' Id of parent album in hierarchy
+* '''Title''': Album title or name
+* '''Access group''': Describing access, e.g all, logged in or similar
+* '''Seq''': The order in which the photo is presented
+* '''Created date''': Date album was created
+* '''Created by''': User name or id of creator
+* '''Album image''': 1 if the thumbnail for this album is also thumbnail for the parent album
 
-The export process and programs for HighStage Albumis laid out in the **[HighStage Export Page](../wiki/HighstageExport)**.
+
 
 ## Back
 
-[Migrating from other albums](../wiki/MigratingFromOtherAlbums)
+[Export at Source](../wiki/ExportAtSource)
