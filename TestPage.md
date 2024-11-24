@@ -1,4 +1,4 @@
-# Import photos and albums
+# Highstage Export
 
 | <a href= "../wiki/ComputerInstallation"><img src="../blob/main/wikipics/Computerbw.svg?raw=true" alt="Computer installation" width="50%"></a> | <a href= "../wiki/PiwigoSetup"><img src="../blob/main/wikipics/Setupbw.svg?raw=true" alt="Setting up Piwigo" width="50%"></a> |<a href="../wiki/MigratingFromOtherAlbums"><img src="../blob/main/wikipics/Migratec.svg?raw=true" alt="Migrating from other albums" width="50%"></a> | <a href= "../wiki/Maintenance"><img src="../blob/main/wikipics/Maintainbw.svg?raw=true" alt="Maintaining albums and photos" width="50%"></a> | 
 |-----|-----|-----|-----|
@@ -7,107 +7,174 @@
 ## Previous
 **[Export at Source](../wiki/ExportAtSource)**
 
-## Purpose
+This is a Danish PLM system with a very powerful document module. It is a commercial system available at https://www.highstage.net/ You can have the system on prem or in the cloud. For this particular case, it was not found cost efficient to have the photos in the document management structure so I needed to export them.
 
-Import files for albums and photos to the new Piwigo album.
+All photo files are in a directory structure. I could also easily set up reports to extract all required metadata for albums and photos. I did not need to access the SQL server residing on the server. I simply saved the meta data report as Excel files.
 
-We assume you have downloaded the files to an USB disk to easily transport it to the Piwigo server. If you have a piwigo virtual server accessible through internet yu have to use sftp or rsync to transfer the files.
+Still, we needed copy the photos to a directory structure acceptable for Piwigo.
 
-## Transfering directory of photos to Album
+<img src="../blob/main/wikipics/Hs_ex.png?raw=true" alt="Example of Highstage" width="600px">
 
-### Moving files to the piwigo server with an external USB disk
+## Steps
 
-When you plug in your USB disk to the serverit should appear as shown below.
+* Prepare file and metadata transfer structure
+* Create a metadata extract page
+* Read the meta data from the data files to spread sheet
+* Identify file root
+* Copy the files to an export structure
 
-<img src="../blob/main/wikipics/ImportFiles.jpg?raw=true" alt="Collecting the exported photos to Piwigo" width="600px">
+## Create a metadata extract page
 
-The USB disk shojuld appear on the desktop and you can click it to open it and see the content. Open a terminal window and move to the transfer location on the disk. The path may vary depending on the disk you have. In this example it is
-```
-cd /media/alfrondso/T7Touch/album/transfer/
-```
-To move the exported images, you can move the images across with
-```
-sudo mv tree* /var/www/html/album/galleries/
-```
-In this example, all tree directories will be moved across, tree5, tree6 and tree7 Also, moving the files liøke this means it is removed from the USB disk.
+### Metadata file for Album - Album.xlsx
 
-When all done, disconnect the disk with
-```
-sudo umount /media/ottar/T7Touch 
-```
-And now, it can be removed.
+This metadata file must be stored as **transfer/source/Album.xlsx**
 
-### Moving files to the piwigo server without USB disk
+In HighStage, all metadata is stored in the database and provided the user in configurable reports. No admin privileges are required.
 
-This paragraph assumes you have downloaded the files from the source to your own computer. You are also expected to have an scp program. That is a part of Linux or Mac installations, and also works on my Windows. Anyhow, you need to use the command line.
+Her is an example of an Album page with metadata and functions
 
-From your own computer. Go to the directory where your files are. Then run the command
-```
-scp -r tree alfrondso@album.local:/home/alfrondso
-```
-Give your password on your Piwigo server on request. This copies the directories and files from your computer to your Piwigo server.
+<img src="../blob/main/wikipics/Albumpage.png?raw=true" alt="Example of an album" width="600px">
 
-You could also have copied over the directories and photos directly to your Piwigo server and placed those in your home directory or on an external disk. Log in to the album server.
-```
-ssh afrondso@albu.local
-```
-Now, the uploaded files needs to be muved to where Piwigo can digest it. This will be done with the right privileges, often by using sudo. Then move the structure across to the album:
-```
-sudo mv tree /var/www/html/album/galleries/
-```
-Note the tree was created by the python script, copied to your server and now moved to the album directory. The directory name tree will be the top level of your album hierarchy.
 
-**Do not delete files in the tree/ structure after completing this section.** That will ruin the structure in the album.
+Note the album has the two sub-albums shown. Each has an album image displayed above. The metadata is also shown on the form.
 
-### Granting technical ownership to the files
+There is also a form available for exporting meta data. I have used an URL with the parameters needed to obtain this extract:
 
-You then need to hand over the ownership of the file directories to an account that is accessible by the Web server like this:
-```
-sudo chown -R www-data:www-data /var/www/html/album/galleries/
-```
-## Receiving the photos in the Piwigo Album, Synchronize
+ https://myhighstagepage/ts/ts/search.aspx?&t=doc&_max=%2A&_columns=item%3Bdescription%3Bworkspace%3Beventtime%3Beditby%3Bnote%3Binitdate%3Bparentdoc%3Bfilename%3Bname&_order=item&item=album%20%26%26%20%21JUNK
 
-At last, time to open Piwigo on your server. With your browser, open http://album.local/album/index.php
+With some good will we may define the URL as humanly readible.
 
-Click to add photos and get the page shown below.
+[[File:hsexport.png|600px|thumb|center|Example of album metadata export]]
 
-<img src="../blob/main/wikipics/syncInit.jpg?raw=true" alt="Start synchronization to populate your album with photos" width="600px">
-**Image SyncInit.jog IS MISSING**
+To create the Excel file with Album data, click the Export button in the  Options section.
 
-Open the piwigo admin:
+You should name the Excel file Album.xlsx and move it to transfer/source/ If you do this work from the Piwigo server, use the command:
 
-<img src="../blob/main/wikipics/Firstsync.jpg?raw=true" alt="Preparing Synchronization to upload album" width="600px">
+ mv Album.xlsx transfer/source/
 
-To synchronize the data from the file tree to the Piwigo system, fill in the parameters on your page that fits your requirements. Some items to consider are
+=== Metadata file for Photos, Pic.xlsx ===
 
-* synchronise file structure with database
-* synchronise database photos with file metadata
+This metadata file must be stored as '''transfer/source/Pic.xlsx'''
 
-<img src="../blob/main/wikipics/Synctest.jpg?raw=true" alt="Testing synchronization" width="600px">
+There is a similar list of photos extracted with this URL:
 
-Click Synchronize to test if it is OK. If there are errors, fix them. Her is an example of such errors.
+ https://myhighstagepage/ts/ts/search.aspx?&t=doc&_max=%2A&_columns=item%3Bdescription%3Bworkspace%3Beventtime%3Beditby%3Bnote%3Balias%3Bnote2%3Bdate2%3Bdate3%3Bexif%3Binitdate%3Bparentdoc%3Bfilename%3Bname&_order=item&item=pic
 
-<img src="../blob/main/wikipics/Syncerr.jpg?raw=true" alt="Synchronization error example" width="600px">
+It is as shown below.
 
-When all is well, uncheck the checkbox synchronise database photos with file metadata
+[[File:photolist.png|600px|thumb|center|Example of photo metadata export]]
 
-### Computing Checksums
+You should click the Export button and name the Excel file Pic.xlsx and move it to transfer/source/ If you do this work from the Piwigo server, use the command:
 
-The ingestion at the last step takes a bit of time. When ingested, they need to be synchronized and that takes more time. It will also tax your computer quite a bit.
+ mv Pic.xlsx transfer/source/
 
-You will notice on completing the synchronization an alert appearing on the synchronize page:
+=== Metadata file for References and sequence numbers, References.xlsx ===
 
-<img src="../blob/main/wikipics/Checksums.jpg?raw=true" alt="Checksum calculation missing" width="400px">
+This metadata file must be stored as '''transfer/source/References.xlsx'''
 
-Click on the blue alert to start the calculations as shown below.
+There is a similar list of photos extracted with this URL:
 
-<img src="../blob/main/wikipics/ComChecksums.jpg?raw=true" alt="Running checksums" width="600px">
+ https://myhighstagepage//ts/ts/search.aspx?&t=ts_ref&_max=%2A&_columns=%2B%3Bseq&parent=album&child=album%20%7C%7C%20PIC&seq=%3E1
 
-You can just as well run checksums on all pictures. Depending on your volume it is likely to take a fair amount of time.
+It is as shown below.
 
-When done, you can look at the pictures, click Visit in the top right corner or just go straight to http://album.local/album/
+[[File:hsReferences.png|600px|thumb|center|Example of photo and album references]]
 
-I hope it is still working. When all is well, continue to next step: **[Populate metadata](../wiki/PopulateMetadata)**
+You should click the Export button and name the Excel file References.xlsx and move it to transfer/source/ If you do this work from the Piwigo server, use the command:
+
+ mv References.xlsx transfer/source/
+
+== Copying the files to your computer ==
+
+You should now copy all the photo and video files to your computer. I have installed Cygwin on the Highstage server and can log in with sftp from Linux using that. Highstage required Windoes Server. If you do not have sufficient privileges to access the server file system, you need assistance to extract all directories and the content for document type PIC and ALBUM.
+
+If you use your Piwigo server to download the HighStage data, you might find yourself needing an external USB disk. This could also second for a future backup disk.
+
+=== Copying Albums ===
+
+On my setup, I ran these commands. First moving to where I wanted to copy across the data:
+
+ cd transfer/source
+ mkdir ALBUMS
+ cd ALBUMS
+
+Next is to copy all album data from the source system. In highstage using Cygwin on Highstage Windows server. I can use sftp from my Piwigo server:
+
+ sftp HIGHSTAGEUSER@HIGHSTAGESERVER
+
+Now I am in but I have to move to where the files are. That is on C:\Filestorage\PROJS\ALBUM so I go in there using Cygwin terminology:
+
+ cd /cygdrive/c/FileStorage/PROJS/ALBUM
+
+Now you can download all the files:
+
+ get -r *
+
+Highstage has different Workspaces and they have a directory each under /cygdrive/c/FileStorage/ You have to copy them all across to your computer.
+
+When finished, stop sftp to come back to the operating system.
+
+=== Copying Photos ===
+
+On my setup, I ran these commands. First moving to where I wanted to copy across the data:
+
+ cd transfer/source
+ mkdir PHOTOS
+ cd PHOTOS
+
+Next is to copy all photo files and data from the source system. In highstage using Cygwin on Highstage Windows server. I can use sftp from my Piwigo server:
+
+ sftp HIGHSTAGEUSER@HIGHSTAGESERVER
+
+Now I am in but I have to move to where the files are. That is on C:\Filestorage\PROJS\PIC so I go in there using Cygwin terminology:
+
+ cd /cygdrive/c/FileStorage/PROJS/PIC
+
+Now you can download all the files:
+
+ get -r *
+
+As for Albums, you need to retrieve the photos from all Workspaces.
+
+== Create the Export directory structure and meta data ==
+
+Start this task by moving to the transfer top area:
+
+ cd transfer
+
+You can open tuhe file cols.py with the command:
+
+ pico cols.py
+
+And get lots of code. You really just need to focus on the linem shown below. They are within the first 20 lines.
+
+ self.topParent = 'SPC1064-1A'
+ self.homedir = "/Volumes/T7Touch/album/transfer/"
+ self.treedir = self.homedir + "holiday2023/"
+
+The Top parent self.topParent is the Album from where you take out all sub-albums. The treedir self.treedir is the output directory where all the extracted photo files are copied to. When you check this after running the scripts in this paragraph, you will find the directories that is going to the Piwigo server.
+
+It is recommended to store those on an external USB disk. Large file transfer will be very much faster then.
+
+Noe, let us start the export. First, export all the files to a structure used by Piwigo and fill the Album and Pic files with more metadata by running the command:
+
+ python3 x-port.py
+
+This will take some time. The resulting structure is now found in the directory transfer/tree/
+
+Next, add references to Album and Pic with the command:
+
+ python3 addRefs.py
+
+If you like, you can read more about '''[[Highstage Meta Data]]'''
+
+Well done, we have now got the raw data and next step is to proceed to '''[[Import photos and albums:|Import photos and albums]]'''
+
+== Back ==
+
+'''[[Export at Source:|Export photos and albums at source]]'''
+
+
 
 ## Back
 
