@@ -39,6 +39,7 @@ An example of such a spreadsheet is shown below
 Album Spreadsheet
 
 | ID | Album | Parent album ID | Title | Access group | Created date | Created by | Album image | Seq |
+| --- | --- | --- | ---- | ---- | ---- | ---- | ---- | --- |
 | 1 | Family photos | | The Giraldimo family | Loggedin | 12.3.2021 | Alfrondso | | 1 |
 | 2| 2024| 1| 2024| Loggedin| 3.1.2024|Pernille|1| 12 |
 
