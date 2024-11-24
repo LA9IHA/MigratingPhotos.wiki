@@ -31,7 +31,7 @@ Metadata provides context to your photos across the albums structures. You can l
 
 Sources for your albums may vary widely and therefore this is the most challenging part of the work as you may need to write Python scripts to collect all the information and the files itself in such a way as Piwigo require to ingest them. I will present two source cases here that you might use as an inspiration for your particular needs. Select the case below closest to your need.
 
-If you are just browsing through and want to go straight to [Import photos and albums](../wiki/ImportPhotosAndAlbums) you may.
+If you are just browsing through and want to go straight to **[Import photos and albums](../wiki/ImportPhotosAndAlbums)** you may.
 
 ### Gallery 1.4
 
