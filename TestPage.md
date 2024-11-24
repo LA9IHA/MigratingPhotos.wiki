@@ -8,32 +8,11 @@
 
 | Item | Description | Status |
 |----|----|----|
-| [[RPi|Purchase]] | All components obtained |  |
+| [All components obtained](../wiki/RPi) | All components obtained |  |
+| OK | Installed Operating System on disk |  |
+| SSH and VNC | Booted up, logged in with SSH and VNC |  |
 
-
-|-
-| OS || Installed Operating System on disk ||
-|-
-| SSH and VNC || Booted up, logged in with SSH and VNC ||
-|}
-
-
-Next: '''[[Application installatiom Checklist|Application]]'''
-
-== Raspberry Pi Setup ==
-|-
-! Item !! Description !! Status
-|-
-| [[RPi|Purchase]] || All components obtained ||
-|-
-| OS || Installed Operating System on disk ||
-|-
-| SSH and VNC || Booted up, logged in with SSH and VNC ||
-|}
-
-
-Next: '''[[Application installatiom Checklist|Application]]'''
-
+Next: **[Application Install Checklist](../wiki/ApplicationInstallChecklist)**
 
 ## Back
 
