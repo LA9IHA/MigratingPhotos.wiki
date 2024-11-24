@@ -15,67 +15,67 @@ We will here look at how to export this gallery to Piwigo to be able to keep the
 
 ## Steps
 
-# [[GalleryExport#Collect_all_the_files_from_the_source|Collect all the files from the source]]
-# [[GalleryExport#Re-structure_metadata_to_a_useful_format|Re-structure metadata to a useful format]]
-# Read the meta data from the data files to spread sheet
-# Identify file root
-# Copy the files to an export structure
+* Collect all the files from the source (see below)
+* Re-structure metadata to a useful format (see beloq)
+* Read the meta data from the data files to spread sheet
+* Identify file root
+* Copy the files to an export structure
 
-== Collect all the files from the source ==
+## Collect all the files from the source
 
 In order to do this, you need access to your Gallery album server. If you do not have it yourself, you could ask the ISP or the system admin who have access if he or she can help. If system admin is willing, you should ask how you can receive the files. You do need the original file structure, either as a raw structure or in a zip file or similar.
 
 We assume a couple of things:
 
-# You user name on the gallery server '''operating system''' (Linux) is afrondso
+# You user name on the gallery server **operating system** (Linux) is afrondso
 # You have sftp and ssh on your computer.
 # Your gallery server has the url https://my.gallery.con
 Usually such albums are on a Linux server and I will therefore solve this as a Linux problem:
 
-=== Locating the file structure ===
+### Locating the file structure
 
 If you are not familiar with the server you have to locate the where the album is hidden. When I log into my Gallery album on web, I first meet the file album.php so let us look for that. When logged into the terminal window of the server type the following:
-
- find / | grep album.php > ~/albumfile.txt
-
+```
+find / | grep album.php > ~/albumfile.txt
+```
 This may take some minutes but eventually, the cursor will come back and you can check it by
-
- pico ~/albumfile.txt
-
+```
+pico ~/albumfile.txt
+```
 If you do not see album.php straight away, press Ctrl-W type album.php and press enter. Wou could then get something like
-
- /var/www/album/view_album.php
-
+```
+/var/www/album/view_album.php
+```
 Now the first riddle is solved. In this system, album.php is located under /var/www/album/ and you go to the directory above:
-
- cd /var/www/
-
+```
+cd /var/www/
+```
 On my installation I have two directories, album and albums. The Gallery software is in album/ and all my photos and metadata is in albums, or to be more precise, I have all my photos in an album called CoolPics and that is located under 
-
- cd /var/www/albums/
-
+```
+cd /var/www/albums/
+```
 There are all my sub-albums lined up. Let us check how much data we have:
-
- du -sh CoolPics/
-
+```
+du -sh CoolPics/
+```
 We need to build the structure Piwigo wants and lots more so let us get to it.
 
-=== Downloading all photos and metadata ===
+### Downloading all photos and metadata
 
 Go back to your own computer and get ready to retrieve your old gallery album. Firstly, you need almost twice the amount of disk space your gallery consumes now. We will copy from the gallery structure to piwigo structure and that eats disk space. If this is a problem, get yourself and external USB disk.
 
-Next is to copy the material to your own computer or external USB. In this example we assume you get to the USB disk by cd /Media/USBdisk. Use your file explorer to identify the correct path.
+Next is to copy the material to your own computer or external USB. In this example we assume you get to the USB disk by _cd /Media/USBdisk_. Use your file explorer to identify the correct path.
 
 To download Gallery data use the command:
-
- cd /Media/USBdisk
- sftp alfrondso@album.local
- cd /var/www/
- get -r coolpics
-
+```
+cd /Media/USBdisk
+sftp alfrondso@album.local
+cd /var/www/
+get -r coolpics
+```
 If you have a couple of hundred photos, and the server is far away, a cup of coffee will not suffice. We are talking good night and good morning. You should however see progress when the files are transferred across.
 
-== File structure for the migration ==
+## File structure for the migration
 
 You need a file structure for a successful generation. It will be something like this
 
