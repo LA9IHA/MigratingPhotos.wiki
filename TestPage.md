@@ -72,6 +72,7 @@ At last, time to open Piwigo on your server. With your browser, open http://albu
 Click to add photos and get the page shown below.
 
 <img src="../blob/main/wikipics/syncInit.jpg?raw=true" alt="Start synchronization to populate your album with photos" width="600px">
+**Image SyncInit.jog IS MISSING**
 
 Open the piwigo admin:
 
