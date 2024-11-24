@@ -24,18 +24,14 @@ Before we conclude this chapter we should have a look at which metadata we have 
 | Date3 | Not in use | | |
 | EXIF | EXIF data | Ignore, Piwigo extract their own | |
 | Initdate | Creation date in source system |  | |
-| Parent Doc | Parent Album |  | [[categories|categories]] / id_uppercat |
+| Parent Doc | Parent Album |  | [Categories](../wiki/Categories) / id_uppercat |
 | FileName | Photo file name | Do nothing, already implemented in Piwigo | |
 | Name | Photo reference without revision | Do nothing | |
 
-{| class="wikitable"
-|+ 
-=== Metadata needed in Pic.xlsx for reference, Photos ===
-|-
-! Piwigo data !! Description !! Required action
-|-
-| Piwigo ID || Id from database  || Collect from SQL
-|}
+### Metadata needed in Pic.xlsx for reference, Photos
+| Piwigo data | Description | Required action |
+| ---- | ----- | ---- |
+| Piwigo ID | Id from database | Collect from SQL |
 
 ## Back
 
