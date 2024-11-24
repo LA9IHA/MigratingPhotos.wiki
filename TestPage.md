@@ -57,17 +57,12 @@ The spreadsheet could contain more coloumns if you have more metadata you wish t
 * **Seq**: The order in which the album is presented
 
 
-|+ PhotoSpreadsheet
-|-
-! ID !! File name!! Parent album ID !! Title!! Access group!!Seq!! Created date !! Created by!!Album image
-|-
-| 1 || 201123.jpg||3|| Charles dog - Bongo|| FAM||3||12.3.2021|| Alfrondso||
-|-
-| 2 || 201152.jpg||74|| || FAM||1||2.8.2023|| Alfrondso||
-|-
-| 3 || PIC2304.jpg||21||Football boys || All||12||13.9.2022|| Pernille||1
-|-
-|}
+### PhotoSpreadsheet
+| ID | File name| Parent album ID | Title| Access group|Seq| Created date | Created by|Album image |
+| ---- | ----| ---- | ----| ---- | ---- | ---- | ---- | ---- |
+| 1 | 201123.jpg|3| Charles dog - Bongo| FAM|3|12.3.2021| Alfrondso|
+| 2 | 201152.jpg|74| | FAM|1|2.8.2023| Alfrondso|
+| 3 | PIC2304.jpg|21|Football boys | All|12|13.9.2022| Pernille|1|
 
 #### Column descriptions:
 
