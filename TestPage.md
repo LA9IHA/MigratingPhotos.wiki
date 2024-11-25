@@ -8,7 +8,7 @@
 ## Database Tables
 | Table name | Content |
 | ---- | ---- |
-| [Describe completed activities on items in the album](../wiki/activity) | |
+| [activity](../wiki/activity) | Describe completed activities on items in the album |
 | [caddie](../wiki/caddie) | |
 | [categories](../wiki/categories) | Album descriptions. One row for each sub-album |
 | [comments](../wiki/comments) | Comments to photos |
