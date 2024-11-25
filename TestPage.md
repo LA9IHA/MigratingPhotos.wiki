@@ -31,7 +31,7 @@ PRIMARY KEY (`activity_id`)
 | object | Distinct values: <ul><li>system<li>user<li>album<li>group<li>photo</ul> |
 | object_id | |
 |
-| action | Distinct values:<ul><li><li>activate<li>install<li>login<li>add<li>edit<li>config<li>deactivate<li>logout<li>delete<li>restore<li>move<li>maintenance</ul>
+| action | Distinct Values:<ul><li><li>activate<li>install<li>login<li>add<li>edit<li>config<li>deactivate<li>logout<li>delete<li>restore<li>move<li>maintenance</ul>
 |
 | performed_by | |
 | session_idx | |
