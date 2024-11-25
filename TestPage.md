@@ -7,9 +7,9 @@
 ## Top Directories
 
 On Raspberry Pi the album files are located at
-´´´
+```
 /var/www/html/album
-´´´
+```
 
 | Directory | Purpose |
 | ---- | ---- |
