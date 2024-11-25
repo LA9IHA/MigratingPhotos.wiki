@@ -28,38 +28,17 @@ PRIMARY KEY (`activity_id`)
 | Coloumn | Description |
 | ---- | ---- |
 | activity_id | |
-| object | Distinct values: <ul><li><li>system<li>user<li>album<li>group<li>photo</ul> |
+| object | Distinct values: <ul><li>system<li>user<li>album<li>group<li>photo</ul> |
 | object_id | |
-
-|-
-| action || Distinct values:
-* activate
-* install
-* login
-* add
-* edit
-* config
-* deactivate
-* logout
-* delete
-* restore
-* move
-* maintenance
-|-
-| performed_by ||
-|-
-| session_idx ||
-|-
-| ip_address ||
-|-
-| occured_on ||
-|-
-| details || A JSON description of an event
-|-
-| user_agent || Describing the Tool used to access Piwigo. Web browser, operating system, Piwigo apps or others.
-|}
-
-
+|
+| action | Distinct values:<ul><li><li>activate<li>install<li>login<li>add<li>edit<li>config<li>deactivate<li>logout<li>delete<li>restore<li>move<li>maintenance</ul>
+|
+| performed_by | |
+| session_idx | |
+| ip_address | |
+| occured_on | |
+| details | A JSON description of an event |
+| user_agent | Describing the Tool used to access Piwigo. Web browser, operating system, Piwigo apps or others. |
 
 ## Back
 
