@@ -28,55 +28,51 @@ Unfortunately, there is a special case for Gallery 1.4. Where there are albums w
 
 You can save the file as interAlbum.xlsx and move the Item number across on the next python script.
 
-== Adding Piwigo references to the sub-albums ==
+## Adding Piwigo references to the sub-albums
 
 You can now add the Piwigo id into the Album and Pic files using some Python. This is located in the directory above so we head off to the transfer directory where the python files are:
-
- cd ../../
-
-=== Add references between albums ===
+```
+cd ../../
+```
+### Add references between albums
 
 As mentioned above, the pic.xlsx has a number of albums recorded and if you have followed the process, then you have connected the parent and child albums. If you have used the file interAlbum.xlsx and removed all lines with the description you can run the script below:
+```
+python3 missingItems.py
+```
+**Note** This scrips worsk only if you have not changed the order of lines in Pic.xlsx. You can remove lines that have bot ParentDoc annd Item but not change the order of the lines there.
 
- python3 missingItems.py
-
-'''Note''' This scrips worsk only if you have not changed the order of lines in Pic.xlsx. You can remove lines that have bot ParentDoc annd Item but not change the order of the lines there.
-
-=== Adding Piwigo ID's ===
+### Adding Piwigo ID's
 
 Then we can map the Piwigo id to our source metadata:
-
- python3 getPiwigId.py A
-
+```
+python3 getPiwigId.py A
+```
 Will add Piwigo keyst into Album.xlsx. Alternatively 
-
- python3 getPiwigId.py P
-
+```
+python3 getPiwigId.py P
+```
 to add Piwigo keys to Pic.xlsx.
 
 When all is good, both tasks may be performed without parameter, that is
-
- python3 getPiwigId.py
-
-== Create SQL scripts ==
+```
+python3 getPiwigId.py
+```
+## Create SQL scripts
 
 To create the SQL scripts, run
-
- python3 metadata.py
-
-== Create the injection SQL scripts ==
+```
+python3 metadata.py
+```
+## Create the injection SQL scripts
 
 Now we can continue with migrating the meta data into Piwigo.
 
 We run the script using the command below. Note it is run as root using sudo because it runs a number of SQL injections.
-
+```
   sudo python3 injectPicMetadata.py
-
-When this is complete, you should have created a number of SQL and TXT files in the transfer/source/ directory : '''[[Populate_metadata:#Generating_SQL_Scripts|Create SQLs]]'''
-
-== Back ==
-
-'''[[migration:|Migration from other albums]]'''
+```
+When this is complete, you should have created a number of SQL and TXT files in the transfer/source/ directory: **[Populate_metadata](../wiki/PopulateMetadata#generating-sql-scripts)**
 
 ## Back
 
