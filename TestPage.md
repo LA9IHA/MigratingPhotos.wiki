@@ -33,6 +33,6 @@ sudo python3 injectPicMetadata.py
 ```
 When this is complete, you should have created a number of SQL and TXT files in the transfer/source/ directory : **[Populate metadata](../wiki/PopulateMetadata#generating-sql-scripts)**
 
-== Back ==
+## Back
 
 **[Migration from other albums](../wiki/MigratingFromOtherAlbums)**
