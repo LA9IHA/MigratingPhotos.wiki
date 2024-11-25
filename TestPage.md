@@ -1,71 +1,38 @@
-# Migration Tool Structure
+# HighStage mapping
 
 | <a href= "../wiki/ComputerInstallation"><img src="../blob/main/wikipics/Computerbw.svg?raw=true" alt="Computer installation" width="50%"></a> | <a href= "../wiki/PiwigoSetup"><img src="../blob/main/wikipics/Setupbw.svg?raw=true" alt="Setting up Piwigo" width="50%"></a> |<a href="../wiki/MigratingFromOtherAlbums"><img src="../blob/main/wikipics/Migratec.svg?raw=true" alt="Migrating from other albums" width="50%"></a> | <a href= "../wiki/Maintenance"><img src="../blob/main/wikipics/Maintainbw.svg?raw=true" alt="Maintaining albums and photos" width="50%"></a> | 
 |-----|-----|-----|-----|
 | [Computer Installation](../wiki/ComputerInstallation) | [Setting up Piwigo](../wiki/PiwigoSetup) | [Migrating from other albums](../wiki/MigratingFromOtherAlbums) | [Maintaining albums and photos](../wiki/Maintenance) |
 
+## Previous
+
+**[Import photos and albums](../wiki/ImportPhotosAndAlbums)**
+
 ## Purpose
 
-This page describes the migration tools and how they are structured.
+This chapter describes how to perform the mapping between the Highstage source data and Piwigo data.
 
-## Reader prerequisites
+## Add Piwigo id on Album and Pic files
 
-In this section it is really helpful with some basic Python skills. You should also be reasonable comfortable using Excel. SQL skills are not key but ability to log in to a database and run scripts you are provided is useful.
-
-## Prepare file and metadata transfer structure
-
-On my setup, I have created a directory transfer. I assume the file is under a directory on your computer, if say it is
+You need to add the Piwigo id into the Album and Pic files using some Python. This is located in the directory above so we head off to the transfer directory where the python files are:
 ```
-/home/alfrondso/
+cd ../../
 ```
-you have all directories and files discussed in this section like
+Then we can map the Piwigo id to our source metadata:
 ```
-/home/alfrondso/transfer/
+python3 getPiwigId.py
+python3 metadataPic.py
 ```
-The home directory is wherever you have placed it.
+## Create the injection SQL scripts
 
-The directory /home/alfrondso/ contains the following directories.
+Now we can continue with migrating the meta data into Piwigo.
 
-### Photo and album files copied directly from source system
-| File | Description |
-| ---- | ---- |
-| **transfer/source/ALBUMS** | The directory of all ALBUM files |
-| **transfer/source/PHOTOS** | The directory of all PIC files, that is the photos themselves |
+We run the script using the command below. Note it is run as root using sudo because it runs a number of SQL injections.
+```
+sudo python3 injectPicMetadata.py
+```
+When this is complete, you should have created a number of SQL and TXT files in the transfer/source/ directory : **[Populate metadata](../wiki/PopulateMetadata#generating-sql-scripts)**
 
-These files are generated as explained in the example cases under [Export photos and albums at source](../wiki/ExportAtSource)
-
-### Files generated from metadata in the source system
-
-| File | Description |
-| ---- | ---- |
-| **transfer/source/Album.xlsx* | Metadata file for Albums - This will be generated in **[Export photos and albums at source](../wiki/ExportAtSource)** |
-| **transfer/source/Pic.xlsx** |  Metadata file for Photos - This will be generated in **[Export photos and albums at source](../wiki/ExportAtSource)** |
-| **transfer/source/References.xlsx** | Metadata file with sequence number describing order of which sub-photos and sub albums are listed. |
-
-### Python scripts to generate metadata and data structures
-
-| File | Description |
-| ---- | ---- |
-| **transfer/x-port.py** | Transforming script. Copying files from the source structure to a Piwigo structure. Also create some metadata|
-| **transfer/addRefs.py** | Adding references. You may not need to create sequence of the order of sub-photos or sub-albums but here it is if needed|
-| **transfer/checkPics.py** | Check pictures, gets rid of dead images with hardly any bytes|
-| **transfer/getPiwigId.py** | Script to be executed after Piwigo have digested to map Piwigo ID with source ID. Required to be able to know which photo should have what metadata|
-| **transfer/cols.py** | Description of coloumns in Album.xlsx and Pic.xlsx as well as some other common variables in the migration scripts|
-
-### Files generated after photos are trasferred to Piwigo
-
-| File | Description|
-| ---- | ----|
-| **transfer/source/images.xlsx** | An extract from the database file holding images|
-
-Above is a set of files that will appear in the transfer directory after the files are transferred to Piwigo
-
-### About hardware for migration
-
-You can set this directory structure on your Piwigo server. I suggest you then use an USB disk with sufficient capacity.
-
-To ensure that you have enough space to create the export directories, you need to have a certain idea of how much you need. If you have about 7 MB typical photo size and 500 MB typical video size. Then count the photo files and video files and calculate the amount of space required. Also, you should have a 20% margin to secure your material will fit.
-
-## Back
+== Back ==
 
 **[Migration from other albums](../wiki/MigratingFromOtherAlbums)**
