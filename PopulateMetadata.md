@@ -135,7 +135,7 @@ Well done, have a look at the album using your admin account and verify all is a
 
 ## Next
 
-**[Go Live FULLFØR DENNE](../wiki/GoLive)**
+**[Go Live](../wiki/GoLive)**
 
 ## Back
 
