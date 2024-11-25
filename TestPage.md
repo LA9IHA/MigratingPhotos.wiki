@@ -64,7 +64,7 @@ The groups are intended for access management. You assign privileges to a group,
 
 ### Creating users
 
-In Piwigo a user is managed by the system administrator you defined under [[Setup:#Setup_Piwigo_System|Piwigo installation]] so you log in with those credentials, in this example, user name picmaster. Then go to admin as shown in the top banner
+In Piwigo a user is managed by the system administrator you defined under [Piwigo installation](../wiki/PiwigoSetup#setup-piwigo-system) so you log in with those credentials, in this example, user name picmaster. Then go to admin as shown in the top banner
 
 <img src="../blob/main/wikipics/Adminbanner.jpg?raw=true" alt="Piwigo Admin banner" width="600px">
 
@@ -107,25 +107,21 @@ Depending on your access policy, go to whichever is most relevant for you:
 * '''[[AccessRead|Anyone can read and only administrator can write your piwigo site]]'''
 * '''[[AccessSubAlbums|Only people with access to a sub-album can view pictures in a sub-album]]'''
 
-== Modules ==
+## Modules
 
 There are lots of modules available for Piwigo, and they are easy to install. It is tempting to go wild on them but I propose some sanity in the beginning. As you may have noticed, we have so far used a vanilla system with no adaptations. For each new module or skin installed, you add complexity and we want to have the system as clean as possible to make it easier to debug. A sound practice is to test the modules out on your test system before putting them in production.
 
 There are however some modules that are worth installing early on.
 
-=== Community ===
+### Community
 
 This module lets non-admin users upload photos and create new albums.
 
-== Install complete ==
+## Install complete
 
 This is it, you're done. Your users can now start using your Piwigo installation. Of course there are tweaks and improvements that can be done but your old photos are now migrated across. You have a new base line for all your memories.
 
-This is a good time for backup. You can read about this and lots of more hints & tricks on '''[[maintaining:|Maintaining Albums and Photos]]'''
-
-== Back ==
-
-'''[[migration:|Migration from other albums]]'''
+This is a good time for backup. You can read about this and lots of more hints & tricks on **[Maintaining Albums and Photos](../wiki/Maintenance)**
 
 ## Back
 
