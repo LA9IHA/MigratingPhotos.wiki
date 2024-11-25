@@ -12,9 +12,9 @@ Where there are no GPS data or EXIF data in the photo, Geolocation data may be a
 * Save the URL of the map
 
 In the example above, you find the URS:
-```
-  https://www.openstreetmap.org/#map=15/58.8769/5.7929&layers=N
-```
+
+https://www.openstreetmap.org/#map=15/58.8769/5.7929&layers=N
+
 Pick out the location: 
 ```
 58.8769/5.7929  
