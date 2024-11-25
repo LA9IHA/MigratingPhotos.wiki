@@ -7,7 +7,7 @@
 ## Previous
 **[Import photos and albums](../wiki/ImportPhotosAndAlbums)**
 
-** Purpose
+## Purpose
 
 Metadata defined in Album.xlsx, Pic.xlsx and References xlsx must be injected into Piwigo. To do this, we need to know which photo or album id is linked to which Piwigo id. When this is known, we can create scripts for injecting data into the Piwigo database.
 
