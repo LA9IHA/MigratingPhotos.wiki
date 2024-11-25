@@ -23,15 +23,15 @@ This is on managing a Piwigo site.
 * [[AddPosition|Adding position to old photographs]]
 
 ## Links
-* [[piwigo.org/forum/viewtopic.php?pid=186410:|Moving photos]]
-* [[www.makeuseof.com/install-use-piwigo-raspberry-pi/|Installing Piwigo on Raspberry Pi]]
-* [[github.com/Piwigo/Piwigo/issues|Piwigo issues on Github]]
-* [[piwigo.org/ext/index.php?eid=606|Tree import]]
-* [[piwigo.org/doc/doku.php?id=user_documentation:administration|Admin Piwigo]]
-* [[piwigo.com/blog/2021/11/16/how-to-organize-team-work-with-piwigo/|Organizing Team work]]
-* [[piwigo.com/blog/2019/02/25/piwigo-where-are-photos-stored/|Where are pohotos]]
-* [[|]]
+* [Moving photos](https://piwigo.org/forum/viewtopic.php?pid=186410)
+* [Installing Piwigo on Raspberry Pi](https://www.makeuseof.com/install-use-piwigo-raspberry-pi/)
+* [Piwigo issues on Github](https://github.com/Piwigo/Piwigo/issues)
+* [Tree import](https://piwigo.org/ext/index.php?eid=606)
+* [Admin Piwigo](https://piwigo.org/doc/doku.php?id=user_documentation:administration)
+* [Organizing Team work](https://piwigo.com/blog/2021/11/16/how-to-organize-team-work-with-piwigo)
+* [Where are pohotos](https://piwigo.com/blog/2019/02/25/piwigo-where-are-photos-stored/)
 
+Where are pohotos]
 * [Backing up Raspberry Pi](https://www.tomshardware.com/how-to/back-up-raspberry-pi-as-disk-image)
 
 ## Back
