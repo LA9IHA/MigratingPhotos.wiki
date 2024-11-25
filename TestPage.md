@@ -103,9 +103,9 @@ Default, the user has very limited access. They are only admitted view privilege
 
 Depending on your access policy, go to whichever is most relevant for you:
 
-* '''[[AccessAll|Anyone can read and write all over your piwigo site]]'''
-* '''[[AccessRead|Anyone can read and only administrator can write your piwigo site]]'''
-* '''[[AccessSubAlbums|Only people with access to a sub-album can view pictures in a sub-album]]'''
+* **[Anyone can read and write all over your Piwigo site](../wiki/AccessAll)**
+* **[Anyone can read and only administrator can write your Piwigo site](../wiki/AccessRead)**
+* **[Only people with access to a sub-album can view pictures in a sub-album](../wiki/AccessSubAlbums)**
 
 ## Modules
 
