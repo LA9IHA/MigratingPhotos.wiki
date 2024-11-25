@@ -27,7 +27,7 @@ Reminder from the **[Setup pages](../wiki/Linuxinstall#raspberry-pi-stuff)**
 
 I have developed some migration tools to help the migration. Those are tailored specifically for the source. You may have to your adjust them to your particular needs.
 
-**[Read more on migration tools LEGG TIL DENNE](../wiki/MigrationToolStructure)**
+**[Read more on migration tools](../wiki/MigrationToolStructure)**
 
 All data must be imported and synchronized at Piwigo at this time. To get the scripts for manipulating Piwigo scripts, log in to the Piwigo server with ssh and run the command
 ```
