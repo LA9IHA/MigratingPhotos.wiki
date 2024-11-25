@@ -83,8 +83,8 @@ This step is about mapping Piwigo keys with your source album keys. Piwigo has u
 
 The process have to map the source system so I will provide one for each of the case source systems here. You pick & choose the one or combination suiting you best.
 
-* **[HighStage mapping LEGG TIL DENNE](../wiki/HighStageMapping)**
-* **[Gallery 1.4 mapping LEGG TIL DENNE](../wiki/Gallery1_4StageMapping)**
+* **[HighStage mapping](../wiki/HighStageMapping)**
+* **[Gallery 1.4 mapping](../wiki/Gallery1_4StageMapping)**
 
 ## Generating SQL Scripts
 
