@@ -4,28 +4,26 @@
 |-----|-----|-----|-----|
 | [Computer Installation](../wiki/ComputerInstallation) | [Setting up Piwigo](../wiki/PiwigoSetup) | [Migrating from other albums](../wiki/MigratingFromOtherAlbums) | [Maintaining albums and photos](../wiki/Maintenance) |
 
-
 ## Previous
+**[Import photos and albums](../wiki/ImportPhotosAndAlbums)**
 
-'''[[Import photos and albums:|Import photos and albums]]'''
-
-== Purpose ==
+** Purpose
 
 Metadata defined in Album.xlsx, Pic.xlsx and References xlsx must be injected into Piwigo. To do this, we need to know which photo or album id is linked to which Piwigo id. When this is known, we can create scripts for injecting data into the Piwigo database.
 
 This chapter describes this process.
 
-== Export the Piwigo data (on the Piwigo server) ==
+## Export the Piwigo data (on the Piwigo server)
 
-=== Environment ===
+### Environment
 
 Before we start, if you are dependent on defined environment for Python as for Raspberry Pi, run this command first:
+```
+source album/bin/activate
+```
+Reminder from the [setup pages](../wiki/Linuxinstall#raspberry-pi-stuff)
 
- source album/bin/activate
-
-Reminder from the [[Linuxinstall#Raspberry_Pi_stuff|setup pages]]
-
-=== Getting the script package ===
+### Getting the script package
 
 I have developed some migration tools to help the migration. Those are tailored specifically for the source. You may have to your adjust them to your particular needs.
 
