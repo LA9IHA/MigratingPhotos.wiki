@@ -4,47 +4,47 @@
 |-----|-----|-----|-----|
 | [Computer Installation](../wiki/ComputerInstallation) | [Setting up Piwigo](../wiki/PiwigoSetup) | [Migrating from other albums](../wiki/MigratingFromOtherAlbums) | [Maintaining albums and photos](../wiki/Maintenance) |
 
-== Previous ==
+## Previous
 
-'''[[Populate metadata:|Populate metadata]]'''
+**[Populate metadata](../wiki/PopulateMetadata)**
 
-== Purpose ==
+## Purpose
 
 At this point, all data is installed, metadata injected and the album is ready to use. You need to define users and groups and define access privileges for them. This is the content of this chapter.
 
-== Users and Groups ==
+## Users and Groups
 
 If possible, you should add users and groups manually to this system.
 
 Users are assigned to one or more groups and best practice is to assign privileges to the group, not the individual user. This section takes you through the entire workflow.
 
-=== How to control access ===
+### How to control access
 
 There are several ways in controlling who may see the photos. You should determine the strategy for how you wish to control access based on the options available:
 
-==== Access type ====
+#### Access type
 
 For each album, you can set the access type to public or private under the Permissions tab. You find this on the system administrator page under Albums / Manage and click the Permissions tab.
 
-[[File:access_type.jpg|400px|thumb|center|Selecting access type for an album]]
+<img src="../blob/main/wikipics/Access_type.jpg?raw=true" alt="Selecting access type for an album" width="400px">
 
 Note that you can check of the box to apply the access type to all sub-albums.
 
 The access type you chose will regulate the access to images.
 
-==== Privacy levels ====
+#### Privacy levels
 
 In Piwigo, privacy levels provide a simplified security model for system administrators who prefer not to manage user groups extensively. Here’s how it works:
 
 Privacy Levels:
 
-* Each album (or image) is assigned a privacy level.
-* There are five privacy levels:
-# None: No restrictions.
-# Contacts: Limited access.
-# Friends: Higher than contacts.
-# Family: Higher than friends.
-# Admins: Highest level, surpassing all others12.
+1. Each album (or image) is assigned a privacy level.
+1. There are five privacy levels:
+   1. None: No restrictions.
+   1. Contacts: Limited access.
+   1. Friends: Higher than contacts.
+   1. Family: Higher than friends.
+   1. Admins: Highest level, surpassing all others12.
 
 You can set privacy levels for albums or individual images.
 
@@ -54,16 +54,15 @@ Alternatively, you can focus solely on user groups for managing access to albums
 
 Remember that you don’t have to use privacy levels if they don’t align with your needs
 
-==== User groups ====
+#### User groups
 
 Keep the default Everybody privacy level, make albums private, give groups access to albums, assign users to groups. Forget privacy level unless you want to use it to restrict access to individual images even within an otherwise accessible album. If you want you can give groups or single users a higher privacy level to access those, but you don't have to use it at all.
 
-=== Creating Groups ===
+### Creating Groups
 
 The groups are intended for access management. You assign privileges to a group, not user. The process is simple:
 
-
-=== Creating users ===
+### Creating users
 
 In Piwigo a user is managed by the system administrator you defined under [[Setup:#Setup_Piwigo_System|Piwigo installation]] so you log in with those credentials, in this example, user name picmaster. Then go to admin as shown in the top banner
 
