@@ -26,7 +26,7 @@ There are several ways in controlling who may see the photos. You should determi
 
 For each album, you can set the access type to public or private under the Permissions tab. You find this on the system administrator page under Albums / Manage and click the Permissions tab.
 
-<img src="../blob/main/wikipics/Access_type.jpg?raw=true" alt="Selecting access type for an album" width="400px">
+<img src="../blob/main/wikipics/Access_type.jpg?raw=true" alt="Selecting access type for an album" width="500px">
 
 Note that you can check of the box to apply the access type to all sub-albums.
 
@@ -66,13 +66,13 @@ The groups are intended for access management. You assign privileges to a group,
 
 In Piwigo a user is managed by the system administrator you defined under [[Setup:#Setup_Piwigo_System|Piwigo installation]] so you log in with those credentials, in this example, user name picmaster. Then go to admin as shown in the top banner
 
-[[File:adminbanner.jpg|500px|thumb|center|Piwigo Admin banner]]
+<img src="../blob/main/wikipics/Adminbanner.jpg?raw=true" alt="Piwigo Admin banner" width="600px">
 
 Click Admin and open the User section to the left. There you click Manage to get up the list of users. For the initial startup, you will only have the system admin, in this case picmaster.
 
 You can add a user by clicking Add a user button. You only need to provide user name and password. It is good manner to use easy user names, initials are often good if the users knows each other. Otherwise, you may have to use full names.
 
-[[File:Userdef.jpg|500px|thumb|center|User configuration page]]
+<img src="../blob/main/wikipics/Userdef.jpg?raw=true" alt="User configuration page" width="600px">
 
 This is where you define user status and privacy level if used. Alternatively, assign the user to one of the available groups. You will also see there are a few other items to fill in as well.
 
@@ -84,21 +84,20 @@ You need to add user accounts for each user known at your source system. The adv
 
 Use the generated users list. Create user accounts for each of the users on the list. Use the Admin form on your Piwigo installation for this task.
 
-=== User Groups ===
+### User Groups
 
 
-
-=== Inject SQL script for users ===
+### Inject SQL script for users
 
 When done, log in to your ppiwigo server terminal and make the SQL list with the command
-
- genUsersAccess.py
-
+```
+genUsersAccess.py
+```
 You will then have a new SQL file users.sql. Inject this into your Piwigo installation by:
-
- sudo mariadb album < users.sql
-
-== User Access ==
+```
+sudo mariadb album < users.sql
+```
+## User Access
 
 Default, the user has very limited access. They are only admitted view privileges. The following steps are required to assign user privileges to upload images, create albums, delete work, add comments etc.
 
