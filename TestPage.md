@@ -83,54 +83,46 @@ This step is about mapping Piwigo keys with your source album keys. Piwigo has u
 
 The process have to map the source system so I will provide one for each of the case source systems here. You pick & choose the one or combination suiting you best.
 
-* '''[[HighStage mapping]]'''
-* '''[[Gallery 1.4 mapping]]'''
+* **[HighStage mapping LEGG TIL DENNE](../wiki/HighStageMapping)**
+* **[Gallery 1.4 mapping LEGG TIL DENNE](../wiki/Gallery1_4StageMapping)**
 
-== Generating SQL Scripts ==
+## Generating SQL Scripts
 
 On completing the tasks on the page above, you should have SQL and user list as shown in the table below.
 
+### Generated Injection files
+| File | Purpose |
+| ---- | ---- |
+| metadata.sql | All SQL scripts to update the Piwigo database |
+| users.sql | An update script to add the user names from the source into Piwigo. Wait with this until you have updated the users. |
+| users.txt | List of users from the source system you may wish to add to Piwigo |
 
-{| class="wikitable"
-|+
-
-=== Generated Injection files ===
-|-
-! File !! Purpose
-|-
-| metadata.sql || All SQL scripts to update the Piwigo database
-|-
-| users.sql || An update script to add the user names from the source into Piwigo. Wait with this until you have updated the users.
-|-
-| users.txt || List of users from the source system you may wish to add to Piwigo
-|}
-
-=== Upload injection files to Piwigo server ===
+### Upload injection files to Piwigo server
 
 From your computer you can upload the files to the server with the commands:
-
- sftp alfrondso@album.local
- cd pwigoXport/SQL
- mput *.sql
-
+```
+sftp alfrondso@album.local
+cd pwigoXport/SQL
+mput *.sql
+```
 This is what is needed on the computer. Proceed by logging into your Piwigo server.
 
-The interested reader can read more about how to '''[[Making Migration Scripts]]'''
+The interested reader can read more about how to **[Making Migration Scripts LEGG TIL DENNE](../wiki/Making MigrationScripts)**
 
-== Writing Metadata to Piwigo system ( On the Piwigo server) ==
+## Writing Metadata to Piwigo system ( On the Piwigo server)
 
 This simple task starts by logging into the Piwigo server:
-
- ssh alfrondso@album.local
- cd pwigoXport/SQL
-
+```
+ssh alfrondso@album.local
+cd pwigoXport/SQL
+```
 The import the data to the database
-
- sudo mariadb album < metadata.sql
-
+```
+sudo mariadb album < metadata.sql
+```
 You should now find the metadata along with the photos on your Piwigo album. Log in to http://album.local/album/ to see your photos with comments, correct names etc.
 
-== Test ==
+## Test
 
 Well done, have a look at the album using your admin account and verify all is as intended. Some items to test are:
 
@@ -141,16 +133,10 @@ Well done, have a look at the album using your admin account and verify all is a
 * Verify comments and notes are as intended
 * Verify recorded dates etc are correct
 
-== Next ==
+## Next
 
-'''[[Go Live:|Go Live]]'''
-
-== Back ==
-
-'''[[migration:|Migration from other albums]]'''
-
-
+**[Go Live FULLFØR DENNE](../wiki/GoLive)**
 
 ## Back
 
-[HighStage Export Page](../wiki/HighstageExport)
+**[Migration from other albums](../wiki/MigratingFromOtherAlbums)**
