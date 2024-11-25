@@ -1,78 +1,133 @@
-# Gallery1.4 Stage Mapping
+# Gallery 1.4 Stage Mapping
 
 | <a href= "../wiki/ComputerInstallation"><img src="../blob/main/wikipics/Computerbw.svg?raw=true" alt="Computer installation" width="50%"></a> | <a href= "../wiki/PiwigoSetup"><img src="../blob/main/wikipics/Setupbw.svg?raw=true" alt="Setting up Piwigo" width="50%"></a> |<a href="../wiki/MigratingFromOtherAlbums"><img src="../blob/main/wikipics/Migratec.svg?raw=true" alt="Migrating from other albums" width="50%"></a> | <a href= "../wiki/Maintenance"><img src="../blob/main/wikipics/Maintainbw.svg?raw=true" alt="Maintaining albums and photos" width="50%"></a> | 
 |-----|-----|-----|-----|
 | [Computer Installation](../wiki/ComputerInstallation) | [Setting up Piwigo](../wiki/PiwigoSetup) | [Migrating from other albums](../wiki/MigratingFromOtherAlbums) | [Maintaining albums and photos](../wiki/Maintenance) |
 
-## Previous
+== Previous ==
 
-**[Import photos and albums](../wiki/ImportPhotosAndAlbums)**
+'''[[Populate metadata:|Populate metadata]]'''
 
-## Purpose
+== Purpose ==
 
-This chapter describes how to perform the mapping between the Highstage source data and Piwigo data.
+At this point, all data is installed, metadata injected and the album is ready to use. You need to define users and groups and define access privileges for them. This is the content of this chapter.
 
-## Piwigo references for albums with sub-albums
+== Users and Groups ==
 
-Unfortunately, there is a special case for Gallery 1.4. Where there are albums with sub-albums, the extract scripts is unable to extract the inter-album relationships. It is therefore necessary to do a tedious manual process on the Pic.xlsx:
+If possible, you should add users and groups manually to this system.
 
-### Manual updating Pic.xlsx
+Users are assigned to one or more groups and best practice is to assign privileges to the group, not the individual user. This section takes you through the entire workflow.
 
-1. Open Pic.xlsx in Excel and place a filter on the top row. Filter out all lines with blank Description.
-1. For each row in the spreadsheet:
-   1.  Copy the content of the Parent Doc cell
-   1.  Put this in the URL in Gallery: album=**PARENT DOC**
-   1.  Open all sub galleries in separate tabs in your browser
-   1.  Copy the gallery names from the URL
-   1.  Past the gallery name into the Item cell in the spread sheet
+=== How to control access ===
 
-You can save the file as interAlbum.xlsx and move the Item number across on the next python script.
+There are several ways in controlling who may see the photos. You should determine the strategy for how you wish to control access based on the options available:
 
-## Adding Piwigo references to the sub-albums
+==== Access type ====
 
-You can now add the Piwigo id into the Album and Pic files using some Python. This is located in the directory above so we head off to the transfer directory where the python files are:
-```
-cd ../../
-```
-### Add references between albums
+For each album, you can set the access type to public or private under the Permissions tab. You find this on the system administrator page under Albums / Manage and click the Permissions tab.
 
-As mentioned above, the pic.xlsx has a number of albums recorded and if you have followed the process, then you have connected the parent and child albums. If you have used the file interAlbum.xlsx and removed all lines with the description you can run the script below:
-```
-python3 missingItems.py
-```
-**Note** This scrips worsk only if you have not changed the order of lines in Pic.xlsx. You can remove lines that have bot ParentDoc annd Item but not change the order of the lines there.
+[[File:access_type.jpg|400px|thumb|center|Selecting access type for an album]]
 
-### Adding Piwigo ID's
+Note that you can check of the box to apply the access type to all sub-albums.
 
-Then we can map the Piwigo id to our source metadata:
-```
-python3 getPiwigId.py A
-```
-Will add Piwigo keyst into Album.xlsx. Alternatively 
-```
-python3 getPiwigId.py P
-```
-to add Piwigo keys to Pic.xlsx.
+The access type you chose will regulate the access to images.
 
-When all is good, both tasks may be performed without parameter, that is
-```
-python3 getPiwigId.py
-```
-## Create SQL scripts
+==== Privacy levels ====
 
-To create the SQL scripts, run
-```
-python3 metadata.py
-```
-## Create the injection SQL scripts
+In Piwigo, privacy levels provide a simplified security model for system administrators who prefer not to manage user groups extensively. Here’s how it works:
 
-Now we can continue with migrating the meta data into Piwigo.
+Privacy Levels:
 
-We run the script using the command below. Note it is run as root using sudo because it runs a number of SQL injections.
-```
-  sudo python3 injectPicMetadata.py
-```
-When this is complete, you should have created a number of SQL and TXT files in the transfer/source/ directory: **[Populate_metadata](../wiki/PopulateMetadata#generating-sql-scripts)**
+* Each album (or image) is assigned a privacy level.
+* There are five privacy levels:
+# None: No restrictions.
+# Contacts: Limited access.
+# Friends: Higher than contacts.
+# Family: Higher than friends.
+# Admins: Highest level, surpassing all others12.
+
+You can set privacy levels for albums or individual images.
+
+If you want to restrict access to specific images within an otherwise accessible album, use privacy levels.
+
+Alternatively, you can focus solely on user groups for managing access to albums.
+
+Remember that you don’t have to use privacy levels if they don’t align with your needs
+
+==== User groups ====
+
+Keep the default Everybody privacy level, make albums private, give groups access to albums, assign users to groups. Forget privacy level unless you want to use it to restrict access to individual images even within an otherwise accessible album. If you want you can give groups or single users a higher privacy level to access those, but you don't have to use it at all.
+
+=== Creating Groups ===
+
+The groups are intended for access management. You assign privileges to a group, not user. The process is simple:
+
+
+=== Creating users ===
+
+In Piwigo a user is managed by the system administrator you defined under [[Setup:#Setup_Piwigo_System|Piwigo installation]] so you log in with those credentials, in this example, user name picmaster. Then go to admin as shown in the top banner
+
+[[File:adminbanner.jpg|500px|thumb|center|Piwigo Admin banner]]
+
+Click Admin and open the User section to the left. There you click Manage to get up the list of users. For the initial startup, you will only have the system admin, in this case picmaster.
+
+You can add a user by clicking Add a user button. You only need to provide user name and password. It is good manner to use easy user names, initials are often good if the users knows each other. Otherwise, you may have to use full names.
+
+[[File:Userdef.jpg|500px|thumb|center|User configuration page]]
+
+This is where you define user status and privacy level if used. Alternatively, assign the user to one of the available groups. You will also see there are a few other items to fill in as well.
+
+If you are using user groups, you add the group to the user in this form.
+
+Go to http://album.local and chose users.
+
+You need to add user accounts for each user known at your source system. The adventurous system administrator may want to assign Photo and Album ownership to the users based on source data. This will not be covered in these instructions unless there are requests.
+
+Use the generated users list. Create user accounts for each of the users on the list. Use the Admin form on your Piwigo installation for this task.
+
+=== User Groups ===
+
+
+
+=== Inject SQL script for users ===
+
+When done, log in to your ppiwigo server terminal and make the SQL list with the command
+
+ genUsersAccess.py
+
+You will then have a new SQL file users.sql. Inject this into your Piwigo installation by:
+
+ sudo mariadb album < users.sql
+
+== User Access ==
+
+Default, the user has very limited access. They are only admitted view privileges. The following steps are required to assign user privileges to upload images, create albums, delete work, add comments etc.
+
+Depending on your access policy, go to whichever is most relevant for you:
+
+* '''[[AccessAll|Anyone can read and write all over your piwigo site]]'''
+* '''[[AccessRead|Anyone can read and only administrator can write your piwigo site]]'''
+* '''[[AccessSubAlbums|Only people with access to a sub-album can view pictures in a sub-album]]'''
+
+== Modules ==
+
+There are lots of modules available for Piwigo, and they are easy to install. It is tempting to go wild on them but I propose some sanity in the beginning. As you may have noticed, we have so far used a vanilla system with no adaptations. For each new module or skin installed, you add complexity and we want to have the system as clean as possible to make it easier to debug. A sound practice is to test the modules out on your test system before putting them in production.
+
+There are however some modules that are worth installing early on.
+
+=== Community ===
+
+This module lets non-admin users upload photos and create new albums.
+
+== Install complete ==
+
+This is it, you're done. Your users can now start using your Piwigo installation. Of course there are tweaks and improvements that can be done but your old photos are now migrated across. You have a new base line for all your memories.
+
+This is a good time for backup. You can read about this and lots of more hints & tricks on '''[[maintaining:|Maintaining Albums and Photos]]'''
+
+== Back ==
+
+'''[[migration:|Migration from other albums]]'''
 
 ## Back
 
