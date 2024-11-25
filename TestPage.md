@@ -37,6 +37,7 @@ These files are generated as explained in the example cases under [Export photos
 ### Files generated from metadata in the source system
 
 | File | Description |
+| ---- | ---- |
 | **transfer/source/Album.xlsx* | Metadata file for Albums - This will be generated in **[Export photos and albums at source](../wiki/ExportAtSource)** |
 | **transfer/source/Pic.xlsx** |  Metadata file for Photos - This will be generated in **[Export photos and albums at source](../wiki/ExportAtSource)** |
 | **transfer/source/References.xlsx** | Metadata file with sequence number describing order of which sub-photos and sub albums are listed. |
