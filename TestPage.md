@@ -32,7 +32,7 @@ The directory /home/alfrondso/ contains the following directories.
 | **transfer/source/ALBUMS** | The directory of all ALBUM files |
 | **transfer/source/PHOTOS** | The directory of all PIC files, that is the photos themselves |
 
-These files are generated as explained in the example cases under [[Export at Source:|Export photos and albums at source]]
+These files are generated as explained in the example cases under [Export photos and albums at source](../wiki/ExportAtSource)
 
 ### Files generated from metadata in the source system
 
