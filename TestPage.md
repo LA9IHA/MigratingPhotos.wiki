@@ -21,63 +21,63 @@ Before we start, if you are dependent on defined environment for Python as for R
 ```
 source album/bin/activate
 ```
-Reminder from the [setup pages](../wiki/Linuxinstall#raspberry-pi-stuff)
+Reminder from the **[Setup pages](../wiki/Linuxinstall#raspberry-pi-stuff)**
 
 ### Getting the script package
 
 I have developed some migration tools to help the migration. Those are tailored specifically for the source. You may have to your adjust them to your particular needs.
 
-'''[[MigrationToolStructure|Read more on migration tools]]'''
+**[Read more on migration tools LEGG TIL DENNE](../wiki/MigrationToolStructure)**
 
 All data must be imported and synchronized at Piwigo at this time. To get the scripts for manipulating Piwigo scripts, log in to the Piwigo server with ssh and run the command
-
- cd ~/Download
- git clone https://github.com/LA9IHA/MigratingPhotos pwgxfer
-
+```
+cd ~/Download
+git clone https://github.com/LA9IHA/MigratingPhotos pwgxfer
+```
 And then, move to the directory with the server side scripts:
-
- cd pwgxfer/PiwigoServer
-
+```
+cd pwgxfer/PiwigoServer
+```
 Then run the extract script like this
-
- python3 serverExtract.py
-
+```
+python3 serverExtract.py
+```
 You can tidy up some files on on completing this script.
-
- sudo rm -r /tmp/*.csv
-
+```
+sudo rm -r /tmp/*.csv
+```
 The directory where csv files is defined in the python script and if you have made changes, you have to observe those here.
 
 Then you can see a zip file with the Excel files on
-
- ls -l ~/dbdump.zip
-
+```
+ls -l ~/dbdump.zip
+```
 You should have a file in your list.
 
 You now need to exit the Piwigo server and return to your computer. Usually Ctrl-D does the trick
 
-== Map source metadata with Piwigo data (on your computer) ==
+## Map source metadata with Piwigo data (on your computer)
 
 In this chapter we will add Piwigo ID's to the xlsx files we generated on the Piwigo server above. First we need to get them.
 
 First, remember to activate your Python environment if your installation require this:
-
- source album/bin/activate
-
-=== Collect xlsx zip fil on your computer ===
+```
+source album/bin/activate
+```
+### Collect xlsx zip fil on your computer
 Log in to your computer and start a terminal. Give the commands:
-
- cd transfer/source/inject
- sftp alfrondso@album.local
- get dbdump.zip
-
+```
+cd transfer/source/inject
+sftp alfrondso@album.local
+get dbdump.zip
+```
 Then exit sftp with ctrl-D. You should have the zip file you can now unzip.
-
- unzip dbdump.zip
-
+```
+unzip dbdump.zip
+```
 There could still be some non-letter characters in the content of the xlsx files so it is good practice to try to open them and if Excel reports errors, accept the offer to fix it.
 
-=== Add Piwigo id on Album and Pic files ===
+### Add Piwigo id on Album and Pic files
 
 This step is about mapping Piwigo keys with your source album keys. Piwigo has unique numbers to identify each photo or album. Likewise, There must be some unique identifies at your source end. It can be anything from a code to the full image or album path.
 
