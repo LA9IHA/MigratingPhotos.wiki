@@ -20,11 +20,11 @@ Unfortunately, there is a special case for Gallery 1.4. Where there are albums w
 
 1. Open Pic.xlsx in Excel and place a filter on the top row. Filter out all lines with blank Description.
 1. For each row in the spreadsheet:
-1. 1.  Copy the content of the Parent Doc cell
-1. 1.  Put this in the URL in Gallery: album='''PARENT DOC'''
-1. 1.  Open all sub galleries in separate tabs in your browser
-1. 1.  Copy the gallery names from the URL
-1. 1.  Past the gallery name into the Item cell in the spread sheet
+ 1.  Copy the content of the Parent Doc cell
+ 1.  Put this in the URL in Gallery: album='''PARENT DOC'''
+ 1.  Open all sub galleries in separate tabs in your browser
+ 1.  Copy the gallery names from the URL
+ 1.  Past the gallery name into the Item cell in the spread sheet
 
 You can save the file as interAlbum.xlsx and move the Item number across on the next python script.
 
