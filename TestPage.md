@@ -8,6 +8,7 @@
 
 
 ## Table Definition
+```
 `id` mediumint(8) unsigned NOT NULL AUTO_INCREMENT,
 `file` varchar(255) CHARACTER SET utf8mb3 COLLATE utf8mb3_bin NOT NULL DEFAULT '',
 `date_available` datetime NOT NULL DEFAULT '1970-01-01 00:00:00',
@@ -41,6 +42,7 @@ KEY `images_i1` (`storage_category_id`),
 KEY `images_i6` (`latitude`),
 KEY `images_i7` (`path`),
 KEY `lastmodified` (`lastmodified`)
+```
 
 ### Images Table
 | Coloumn | Description |
