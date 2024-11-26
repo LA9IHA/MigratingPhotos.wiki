@@ -18,8 +18,8 @@ Describe sequence of images in an album
 ## Table content
 | Coloumn | Description |
 | ---- | ---- |
-| image_id | Photo ID, Id from table [[images|images]] |
-| category_id | Album ID, id from table [[categories|categories]] |
+| image_id | Photo ID, Id from table [images](../wiki/images) |
+| category_id | Album ID, id from table [categories](../wiki/categories) |
 | rank | Order in which the pictures are shown |
 
 ## Back
